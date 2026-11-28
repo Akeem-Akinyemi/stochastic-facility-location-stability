@@ -23,7 +23,7 @@ The four-worker configuration had the shortest observed batch time.
 
 **Memory limitation:** Peak combined memory was not systematically verified for every pilot configuration. An approximate observation of 1.6 GB was recorded, but its scope and peak status were uncertain.
 
-**Protocol implication:** The worker configuration was selected using pilot timing results and available system memory. Strict verification of the preregistered 70% memory criterion was incomplete at the time of selection. The four-hour fallback was not triggered.
+**Protocol implication:** The worker configuration was selected using pilot timing results and available system memory. Strict verification of the pre-specified 70% memory criterion was incomplete at the time of selection. The four-hour fallback was not triggered.
 
 **Scientific impact:** This decision concerned computational execution and did not change the mathematical model, random seeds, evaluation criteria, or hypotheses.
 
@@ -44,7 +44,7 @@ The four-worker configuration had the shortest observed batch time.
 - Failed runs: 0
 - Retries required: 0
 
-**Scientific impact:** The complete set of preregistered main-city replications was obtained without excluding failed runs.
+**Scientific impact:** The complete set of pre-specified main-city replications was obtained without excluding failed runs.
 
 ## 17 November 2026 — Memory-monitoring evidence
 
@@ -85,7 +85,7 @@ The session metadata also records the detected untracked source-file names.
 
 ## Protocol integrity
 
-The changes documented here do not alter the preregistered scientific hypotheses or experimental settings.
+The changes documented here do not alter the pre-specified scientific hypotheses or experimental settings.
 
 The original protocol remains preserved under `protocol-v1`. Any future departures from the experimental design must be documented explicitly, including their reasons and potential effects on interpretation.
 
@@ -133,7 +133,7 @@ The intervals do not establish global optimality or justify generalization beyon
 
 ### Scientific impact
 
-There is no original experimental setting, optimization run, reference plan or research hypothesis was modified.
+No original experimental setting, optimization run, reference plan or research hypothesis was modified.
 
 The additional analyses provide further interpretation of the existing experimental results without changing the original experimental design.
 
@@ -242,3 +242,11 @@ The analysis uses existing experimental outputs and does not generate additional
 - `results/exploratory_share_contrasts.csv`
 - `results/exploratory_share_trends.csv`
 - `results/exploratory_share_checks.json`
+
+## 28 November 2026 — Editorial corrections after tag baseline-v1
+
+A sentence in the paired-comparison entry, altered incorrectly in the commit tagged `baseline-v1`, was restored to its original wording.
+
+Three occurrences of "preregistered" were replaced with "pre-specified" to accurately reflect the status of the experimental protocol. The protocol was specified before the relevant experiments and preserved through Git version control, but was not formally preregistered.
+
+These corrections are editorial only. No computational code, experimental result, research hypothesis, protocol or statistical analysis was modified. The published tag `baseline-v1` remains unchanged.
