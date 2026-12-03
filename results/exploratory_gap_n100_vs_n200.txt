@@ -1,0 +1,12 @@
+﻿  N  gap_mean  gap_se  gap_mean_lo  gap_mean_hi  rel_excess_mean  rel_excess_max  realized_mean  promised_mean
+ 10   298.673  66.235      169.025      428.085            1.063           8.113       6037.290       5738.617
+ 20   155.164  51.863       54.009      255.800            0.734           1.726       6017.621       5862.457
+ 50    81.388  29.276       25.078      138.250            0.594           1.388       6009.263       5927.876
+100     8.095  22.709      -36.180       53.570            0.385           1.388       5996.814       5988.718
+200    29.858  15.063        1.652       59.187            0.159           1.388       5983.291       5953.433
+
+EXPLORATORY: mean gap at N=200 minus mean gap at N=100
+  Observations: 50 and 50
+  29.86 - 8.10 = 21.76
+  Bootstrap 95% percentile interval: -31.11 to 74.15
+  Bootstrap proportion of differences <= 0: 0.2079
