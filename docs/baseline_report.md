@@ -406,7 +406,7 @@ For a given training sample, let
 ```math
 \widehat{\boldsymbol{y}}_N
 \in
-\operatorname*{arg\,min}_{\boldsymbol{y}\in\{0,1\}^{|I|}}
+\mathop{\mathrm{arg\,min}}\limits_{\boldsymbol{y}\in\{0,1\}^{|I|}}
 \widehat{F}_N(\boldsymbol{y})
 ```
 
@@ -711,7 +711,7 @@ Facility capacities are obtained by rounding uniform random draws between 80 and
 
 
 ```math
-K_i=\operatorname{round}(V_i),
+K_i=\mathrm{round}(V_i),
 \qquad
 V_i\sim\mathcal{U}(80,160).
 ```
@@ -737,7 +737,7 @@ The opening cost is then generated as
 ```math
 f_i
 =
-\operatorname{round}
+\mathrm{round}
 \left[
 (300+3K_i)\ell_i+\varepsilon_i
 \right],
@@ -841,7 +841,7 @@ and
 
 
 ```math
-\operatorname{Var}(D_j)
+\mathrm{Var}(D_j)
 =
 \left(\exp(\sigma^2)-1\right)
 \exp(2\mu_j+\sigma^2).
@@ -854,7 +854,7 @@ The coefficient of variation is defined as
 ```math
 \mathrm{CV}
 =
-\frac{\sqrt{\operatorname{Var}(D_j)}}
+\frac{\sqrt{\mathrm{Var}(D_j)}}
 {\mathbb{E}[D_j]}.
 ```
 
@@ -926,7 +926,7 @@ and
 
 
 ```math
-\operatorname{SD}(D_j)=0.4m_j.
+\mathrm{SD}(D_j)=0.4m_j.
 ```
 
 
@@ -1008,7 +1008,7 @@ An important distinction is that $R$ describes the correlation of the underlying
 
 
 ```math
-\operatorname{Corr}(\log D_j,\log D_k)
+\mathrm{Corr}(\log D_j,\log D_k)
 =
 R_{jk}.
 ```
@@ -1020,7 +1020,7 @@ For the specified lognormal model,
 
 
 ```math
-\operatorname{Cov}(D_j,D_k)
+\mathrm{Cov}(D_j,D_k)
 =
 m_jm_k
 \left[
@@ -1033,7 +1033,7 @@ Since
 
 
 ```math
-\operatorname{SD}(D_j)=m_j\mathrm{CV},
+\mathrm{SD}(D_j)=m_j\mathrm{CV},
 ```
 
 
@@ -1041,7 +1041,7 @@ the demand correlation is
 
 
 ```math
-\operatorname{Corr}(D_j,D_k)
+\mathrm{Corr}(D_j,D_k)
 =
 \frac{\exp(\sigma^2R_{jk})-1}
 {\exp(\sigma^2)-1}.
@@ -1100,7 +1100,7 @@ and
 
 
 ```math
-\operatorname{Cov}(\boldsymbol{Z})
+\mathrm{Cov}(\boldsymbol{Z})
 =
 L I_{|J|}L^\top
 =
@@ -1171,11 +1171,11 @@ Its variance is
 
 
 ```math
-\operatorname{Var}(T)
+\mathrm{Var}(T)
 =
-\sum_{j\in J}\operatorname{Var}(D_j)
+\sum_{j\in J}\mathrm{Var}(D_j)
 +
-2\sum_{j<k}\operatorname{Cov}(D_j,D_k).
+2\sum_{j<k}\mathrm{Cov}(D_j,D_k).
 ```
 
 
@@ -1183,7 +1183,7 @@ Using the covariance expression for the lognormal model gives
 
 
 ```math
-\operatorname{Var}(T)
+\mathrm{Var}(T)
 =
 \sum_{j\in J}\sum_{k\in J}
 m_jm_k
@@ -1197,7 +1197,7 @@ The standard deviation of total demand is therefore
 
 
 ```math
-\operatorname{SD}(T)
+\mathrm{SD}(T)
 =
 \sqrt{
 \sum_{j\in J}\sum_{k\in J}
@@ -1213,7 +1213,7 @@ If demand were independent across zones, the covariance terms for distinct zones
 
 
 ```math
-\operatorname{SD}_{\mathrm{ind}}(T)
+\mathrm{SD}_{\mathrm{ind}}(T)
 =
 \mathrm{CV}
 \sqrt{\sum_{j\in J}m_j^2}.
@@ -1404,7 +1404,7 @@ The selected facility configuration is denoted by
 ```math
 \widehat{\boldsymbol{y}}_{c,N,r}
 \in
-\operatorname*{arg\,min}_{\boldsymbol{y}\in\{0,1\}^{|I|}}
+\mathop{\mathrm{arg\,min}}\limits_{\boldsymbol{y}\in\{0,1\}^{|I|}}
 \widehat{F}_{c,N,r}(\boldsymbol{y}).
 ```
 
@@ -1835,13 +1835,13 @@ For a fixed facility configuration $\boldsymbol{y}$, the variance of its sample-
 
 
 ```math
-\operatorname{Var}
+\mathrm{Var}
 \left(
 \widehat{F}_N(\boldsymbol{y})
 \right)
 =
 \frac{
-\operatorname{Var}
+\mathrm{Var}
 \left(
 Q(\boldsymbol{y},\boldsymbol{D})
 \right)
@@ -1855,13 +1855,13 @@ The corresponding standard deviation is
 
 
 ```math
-\operatorname{SD}
+\mathrm{SD}
 \left(
 \widehat{F}_N(\boldsymbol{y})
 \right)
 =
 \frac{
-\operatorname{SD}
+\mathrm{SD}
 \left(
 Q(\boldsymbol{y},\boldsymbol{D})
 \right)
@@ -2068,7 +2068,7 @@ The reference configuration is selected as
 ```math
 \boldsymbol{y}_c^{\mathrm{ref}}
 \in
-\operatorname*{arg\,min}_{\boldsymbol{y}\in\mathcal{A}_c}
+\mathop{\mathrm{arg\,min}}\limits_{\boldsymbol{y}\in\mathcal{A}_c}
 F_{c,5000}^{\mathrm{ref}}(\boldsymbol{y}).
 ```
 
@@ -2234,7 +2234,7 @@ The paired standard error is
 
 
 ```math
-\operatorname{SE}
+\mathrm{SE}
 \left(
 \overline{\delta}(\boldsymbol{y})
 \right)
@@ -2251,10 +2251,10 @@ z_{\mathrm{screen}}(\boldsymbol y)=
 \begin{cases}
 \displaystyle
 \frac{\overline{\delta}(\boldsymbol y)}
-{\operatorname{SE}(\overline{\delta}(\boldsymbol y))},
-& \operatorname{SE}(\overline{\delta}(\boldsymbol y))>0,\\[12pt]
+{\mathrm{SE}(\overline{\delta}(\boldsymbol y))},
+& \mathrm{SE}(\overline{\delta}(\boldsymbol y))>0,\\[12pt]
 +\infty,
-& \operatorname{SE}(\overline{\delta}(\boldsymbol y))=0.
+& \mathrm{SE}(\overline{\delta}(\boldsymbol y))=0.
 \end{cases}
 ```
 
@@ -2334,7 +2334,7 @@ Its paired standard error is
 
 
 ```math
-\operatorname{SE}
+\mathrm{SE}
 \left(
 \Delta_c^{\mathrm{ru}}
 \right)
@@ -3205,7 +3205,7 @@ The estimated standard error of the mean gap is
 
 
 ```math
-\operatorname{SE}
+\mathrm{SE}
 \left(
 \overline{G}_{c,N}
 \right)
@@ -3222,13 +3222,13 @@ The variance of their difference satisfies
 
 
 ```math
-\operatorname{Var}(C-P)
+\mathrm{Var}(C-P)
 =
-\operatorname{Var}(C)
+\mathrm{Var}(C)
 +
-\operatorname{Var}(P)
+\mathrm{Var}(P)
 -
-2\operatorname{Cov}(C,P).
+2\mathrm{Cov}(C,P).
 ```
 
 
@@ -3404,7 +3404,7 @@ The median relative excess cost is
 
 
 ```math
-\operatorname{Med}
+\mathrm{Med}
 \left(
 E_{c,N,1}^{\mathrm{rel}},
 \ldots,
@@ -3574,7 +3574,7 @@ Consequently, the number of reference selections satisfies
 ```math
 k_{c,N}
 \sim
-\operatorname{Binomial}(R,p_{c,N}).
+\mathrm{Binomial}(R,p_{c,N}).
 ```
 
 
@@ -3889,7 +3889,7 @@ The paired standard error is
 
 
 ```math
-\operatorname{SE}(\overline{d})
+\mathrm{SE}(\overline{d})
 =
 \frac{s_d}{\sqrt{M}}.
 ```
@@ -3909,13 +3909,13 @@ In particular,
 
 
 ```math
-\operatorname{Var}(C_s^{B}-C_s^{A})
+\mathrm{Var}(C_s^{B}-C_s^{A})
 =
-\operatorname{Var}(C_s^{B})
+\mathrm{Var}(C_s^{B})
 +
-\operatorname{Var}(C_s^{A})
+\mathrm{Var}(C_s^{A})
 -
-2\operatorname{Cov}(C_s^{A},C_s^{B}).
+2\mathrm{Cov}(C_s^{A},C_s^{B}).
 ```
 
 
@@ -5236,7 +5236,7 @@ Under the independent sampling design, the count is modeled as
 
 
 ```math
-K_N\sim\operatorname{Binomial}(R,p_N).
+K_N\sim\mathrm{Binomial}(R,p_N).
 ```
 
 
@@ -6285,7 +6285,7 @@ Define
 ```math
 \sigma_Q^2(\boldsymbol{y})
 =
-\operatorname{Var}
+\mathrm{Var}
 \left[
 Q(\boldsymbol{y},\boldsymbol{D})
 \right].
@@ -6298,12 +6298,12 @@ Therefore,
 
 
 ```math
-\operatorname{Var}
+\mathrm{Var}
 \left[
 \widehat{F}_N(\boldsymbol{y})
 \right]
 =
-\operatorname{Var}
+\mathrm{Var}
 \left[
 \frac{1}{N}
 \sum_{s=1}^{N}
@@ -6316,14 +6316,14 @@ Independence between the demand scenarios gives
 
 
 ```math
-\operatorname{Var}
+\mathrm{Var}
 \left[
 \widehat{F}_N(\boldsymbol{y})
 \right]
 =
 \frac{1}{N^2}
 \sum_{s=1}^{N}
-\operatorname{Var}
+\mathrm{Var}
 \left[
 Q(\boldsymbol{y},\boldsymbol{D}^{(s)})
 \right].
@@ -6334,7 +6334,7 @@ Since the scenarios follow the same demand distribution,
 
 
 ```math
-\operatorname{Var}
+\mathrm{Var}
 \left[
 \widehat{F}_N(\boldsymbol{y})
 \right]
@@ -6347,7 +6347,7 @@ Taking the square root yields
 
 
 ```math
-\operatorname{SD}
+\mathrm{SD}
 \left[
 \widehat{F}_N(\boldsymbol{y})
 \right]
@@ -6765,13 +6765,13 @@ Under independent and identically distributed demand scenarios,
 
 
 ```math
-\operatorname{Var}
+\mathrm{Var}
 \left[
 \widehat{\Delta}_{a,b,N}
 \right]
 =
 \frac{
-\operatorname{Var}
+\mathrm{Var}
 \left[
 Z_{a,b}(\boldsymbol{D})
 \right]
@@ -6785,7 +6785,7 @@ Let
 ```math
 \sigma_{a,b}^{2}
 =
-\operatorname{Var}
+\mathrm{Var}
 \left[
 Z_{a,b}(\boldsymbol{D})
 \right].
@@ -6796,7 +6796,7 @@ The standard deviation of the estimated cost difference is therefore
 
 
 ```math
-\operatorname{SD}
+\mathrm{SD}
 \left[
 \widehat{\Delta}_{a,b,N}
 \right]
@@ -8305,7 +8305,7 @@ The paired standard error is
 
 
 ```math
-\operatorname{SE}(\overline{d})
+\mathrm{SE}(\overline{d})
 =
 \frac{s_d}{\sqrt{M}},
 ```
@@ -8319,7 +8319,7 @@ The normal-approximation 95% confidence interval is
 ```math
 \overline{d}
 \pm
-1.96\operatorname{SE}(\overline{d}).
+1.96\mathrm{SE}(\overline{d}).
 ```
 
 
@@ -8747,7 +8747,7 @@ Q(\boldsymbol{y},\boldsymbol{D})
 \right]
 +
 \lambda
-\operatorname{CVaR}_{\alpha}
+\mathrm{CVaR}_{\alpha}
 \left[
 Q(\boldsymbol{y},\boldsymbol{D})
 \right]

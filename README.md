@@ -91,7 +91,7 @@ Demand uncertainty is represented by a spatially correlated multivariate lognorm
 
 
 ```math
-\operatorname{Corr}(\log D_j,\log D_k)
+\mathrm{Corr}(\log D_j,\log D_k)
 =
 \exp\left(-\frac{h_{jk}}{\lambda}\right),
 \qquad \lambda=3\text{ km},
