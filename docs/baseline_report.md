@@ -242,19 +242,23 @@ Let $I$ denote the set of candidate facility locations and $J$ the set of demand
 
 The first-stage decision variable is defined as
 
-$$
+
+```math
 y_i =
 \begin{cases}
 1, & \text{if facility } i \text{ is opened},\\
 0, & \text{otherwise}.
 \end{cases}
-$$
+```
+
 
 The first-stage decision vector is therefore
 
-$$
+
+```math
 \boldsymbol{y}\in\{0,1\}^{|I|}.
-$$
+```
+
 
 For a given realization of demand, the second-stage decision variables are
 
@@ -267,7 +271,8 @@ The facility-opening decisions are made before demand is observed, whereas the a
 
 For a fixed facility configuration $\boldsymbol{y}$ and a demand realization $\boldsymbol{d}$, the minimum operating cost is defined by the recourse function
 
-$$
+
+```math
 Q(\boldsymbol{y},\boldsymbol{d})
 =
 \min_{\boldsymbol{x},\boldsymbol{u}}
@@ -276,29 +281,38 @@ Q(\boldsymbol{y},\boldsymbol{d})
 +
 \pi\sum_{j\in J}u_j
 \right\},
-$$
+```
+
 
 subject to
 
-$$
+
+```math
 \sum_{i\in I}x_{ij}+u_j=d_j,
 \qquad j\in J,
-$$
+```
 
-$$
+
+
+```math
 \sum_{j\in J}x_{ij}\leq K_i y_i,
 \qquad i\in I,
-$$
+```
 
-$$
+
+
+```math
 x_{ij}\geq 0,
 \qquad i\in I,\ j\in J,
-$$
+```
 
-$$
+
+
+```math
 u_j\geq 0,
 \qquad j\in J.
-$$
+```
+
 
 The demand-balance constraints require every unit of realized demand to be either served by a facility or recorded as unmet demand.
 
@@ -310,21 +324,25 @@ The recourse function accounts for transportation costs associated with served d
 
 The objective of the original stochastic problem is to minimize the sum of facility-opening costs and expected second-stage operating costs:
 
-$$
+
+```math
 \min_{\boldsymbol{y}\in\{0,1\}^{|I|}}
 F(\boldsymbol{y}),
-$$
+```
+
 
 where
 
-$$
+
+```math
 F(\boldsymbol{y})
 =
 \sum_{i\in I}f_i y_i
 +
 \mathbb{E}_{\boldsymbol{D}}
 \left[Q(\boldsymbol{y},\boldsymbol{D})\right].
-$$
+```
+
 
 The first term is deterministic once the facility configuration has been selected. The second term accounts for the operating costs arising under different demand realizations.
 
@@ -336,33 +354,40 @@ The expectation is therefore approximated using sampled demand scenarios.
 
 Let
 
-$$
+
+```math
 \boldsymbol{d}^{(1)},\ldots,\boldsymbol{d}^{(N)}
-$$
+```
+
 
 be independent realizations drawn from the specified joint demand distribution.
 
 The expected recourse cost is approximated by
 
-$$
+
+```math
 \mathbb{E}_{\boldsymbol{D}}
 \left[Q(\boldsymbol{y},\boldsymbol{D})\right]
 \approx
 \frac{1}{N}
 \sum_{s=1}^{N}
 Q(\boldsymbol{y},\boldsymbol{d}^{(s)}).
-$$
+```
+
 
 The resulting sample-average approximation (SAA) problem is
 
-$$
+
+```math
 \min_{\boldsymbol{y}\in\{0,1\}^{|I|}}
 \widehat{F}_N(\boldsymbol{y}),
-$$
+```
+
 
 where
 
-$$
+
+```math
 \widehat{F}_N(\boldsymbol{y})
 =
 \sum_{i\in I}f_i y_i
@@ -370,26 +395,31 @@ $$
 \frac{1}{N}
 \sum_{s=1}^{N}
 Q(\boldsymbol{y},\boldsymbol{d}^{(s)}).
-$$
+```
+
 
 Each sampled scenario receives equal weight $1/N$. The facility configuration is common to all scenarios, while each scenario has its own second-stage allocation and unmet-demand decisions.
 
 For a given training sample, let
 
-$$
+
+```math
 \widehat{\boldsymbol{y}}_N
 \in
 \operatorname*{arg\,min}_{\boldsymbol{y}\in\{0,1\}^{|I|}}
 \widehat{F}_N(\boldsymbol{y})
-$$
+```
+
 
 denote an optimal facility configuration, and let
 
-$$
+
+```math
 \widehat{v}_N
 =
 \widehat{F}_N(\widehat{\boldsymbol{y}}_N)
-$$
+```
+
 
 denote the corresponding optimal objective value.
 
@@ -401,7 +431,8 @@ Let $S=\{1,\ldots,N\}$ be the set of sampled scenarios, and let $d_{js}$ denote 
 
 Introducing scenario-specific second-stage variables $x_{ijs}$ and $u_{js}$ gives the deterministic equivalent of the SAA problem:
 
-$$
+
+```math
 \min_{\boldsymbol{y},\boldsymbol{x},\boldsymbol{u}}
 \left\{
 \sum_{i\in I}f_i y_i
@@ -414,34 +445,45 @@ $$
 \pi\sum_{j\in J}u_{js}
 \right)
 \right\}
-$$
+```
+
 
 subject to
 
-$$
+
+```math
 \sum_{i\in I}x_{ijs}+u_{js}=d_{js},
 \qquad j\in J,\ s\in S,
-$$
+```
 
-$$
+
+
+```math
 \sum_{j\in J}x_{ijs}\leq K_i y_i,
 \qquad i\in I,\ s\in S,
-$$
+```
 
-$$
+
+
+```math
 y_i\in\{0,1\},
 \qquad i\in I,
-$$
+```
 
-$$
+
+
+```math
 x_{ijs}\geq 0,
 \qquad i\in I,\ j\in J,\ s\in S,
-$$
+```
 
-$$
+
+
+```math
 u_{js}\geq 0,
 \qquad j\in J,\ s\in S.
-$$
+```
+
 
 The facility-opening cost is incurred once, while the operating costs are averaged across the sampled scenarios.
 
@@ -453,27 +495,35 @@ The inclusion of unmet-demand variables ensures that the model has relatively co
 
 For any first-stage configuration $\boldsymbol{y}\in\{0,1\}^{|I|}$ and any nonnegative demand realization $\boldsymbol{d}$, consider the second-stage solution
 
-$$
+
+```math
 x_{ij}=0,
 \qquad i\in I,\ j\in J,
-$$
+```
 
-$$
+
+
+```math
 u_j=d_j,
 \qquad j\in J.
-$$
+```
+
 
 The demand-balance constraints are satisfied because
 
-$$
+
+```math
 \sum_{i\in I}x_{ij}+u_j=d_j.
-$$
+```
+
 
 The capacity constraints are also satisfied because
 
-$$
+
+```math
 \sum_{j\in J}x_{ij}=0\leq K_i y_i.
-$$
+```
+
 
 Since demand is nonnegative, the nonnegativity constraints hold as well.
 
@@ -481,22 +531,26 @@ Thus, a feasible second-stage solution exists for every feasible first-stage con
 
 Given the nonnegative transportation and penalty costs used in this study, the feasible solution above also provides the bound
 
-$$
+
+```math
 0\leq Q(\boldsymbol{y},\boldsymbol{d})
 \leq
 \pi\sum_{j\in J}d_j.
-$$
+```
+
 
 Taking expectations gives
 
-$$
+
+```math
 0\leq
 \mathbb{E}_{\boldsymbol{D}}
 \left[Q(\boldsymbol{y},\boldsymbol{D})\right]
 \leq
 \pi\sum_{j\in J}\mathbb{E}[D_j]
 <\infty.
-$$
+```
+
 
 The final inequality follows from the finite means of the lognormal demand variables. Hence, the expected recourse cost is finite for every facility configuration.
 
@@ -514,27 +568,35 @@ For $N$ demand scenarios, the deterministic equivalent contains:
 
 The total number of decision variables is
 
-$$
+
+```math
 m+(mn+n)N,
-$$
+```
+
 
 and the number of linear constraints, excluding variable bounds and integrality restrictions, is
 
-$$
+
+```math
 (m+n)N.
-$$
+```
+
 
 For the instances considered in this study, $m=12$ and $n=40$. Consequently, the model contains
 
-$$
+
+```math
 12+520N
-$$
+```
+
 
 decision variables and
 
-$$
+
+```math
 52N
-$$
+```
+
 
 linear constraints.
 
@@ -567,33 +629,41 @@ Each city consists of 12 candidate facility locations and 40 demand zones distri
 
 Let
 
-$$
+
+```math
 \boldsymbol{a}_i\in[0,10]^2,
 \qquad i\in I,
-$$
+```
+
 
 denote the coordinates of candidate facility $i$, and let
 
-$$
+
+```math
 \boldsymbol{b}_j\in[0,10]^2,
 \qquad j\in J,
-$$
+```
+
 
 denote the coordinates of demand zone $j$.
 
 The coordinates are sampled uniformly within the square. Its geographical centre is
 
-$$
+
+```math
 \boldsymbol{o}=(5,5).
-$$
+```
+
 
 Distances between facilities and demand zones are measured using the Euclidean norm:
 
-$$
+
+```math
 r_{ij}
 =
 \|\boldsymbol{a}_i-\boldsymbol{b}_j\|_2.
-$$
+```
+
 
 The geographical layout remains fixed across all optimization runs belonging to the same city. Consequently, changes in the selected facility configuration within a city arise from changes in the sampled demand scenarios rather than changes in the underlying geographical or economic parameters.
 
@@ -601,27 +671,33 @@ The geographical layout remains fixed across all optimization runs belonging to 
 
 The mean demand at zone $j$ is denoted by
 
-$$
+
+```math
 m_j=\mathbb{E}[D_j].
-$$
+```
+
 
 Mean demand is generated according to
 
-$$
+
+```math
 m_j
 =
 5+20\exp\left(
 -\frac{\|\boldsymbol{b}_j-\boldsymbol{o}\|_2}{10/3}
 \right).
-$$
+```
+
 
 This specification produces higher mean demand near the city centre and lower mean demand towards the outskirts.
 
 At the centre, the mean demand is
 
-$$
+
+```math
 m_j=5+20=25.
-$$
+```
+
 
 As the distance from the centre increases, the exponential component decreases.
 
@@ -633,40 +709,48 @@ The demand values are expressed in synthetic demand units rather than calibrated
 
 Facility capacities are obtained by rounding uniform random draws between 80 and 160:
 
-$$
+
+```math
 K_i=\operatorname{round}(V_i),
 \qquad
 V_i\sim\mathcal{U}(80,160).
-$$
+```
+
 
 The opening cost of facility $i$ depends on its capacity and geographical location.
 
 Define the location-dependent land factor as
 
-$$
+
+```math
 \ell_i
 =
 1+0.5\exp\left(
 -\frac{\|\boldsymbol{a}_i-\boldsymbol{o}\|_2}{10/3}
 \right).
-$$
+```
+
 
 The opening cost is then generated as
 
-$$
+
+```math
 f_i
 =
 \operatorname{round}
 \left[
 (300+3K_i)\ell_i+\varepsilon_i
 \right],
-$$
+```
+
 
 where
 
-$$
+
+```math
 \varepsilon_i\sim\mathcal{U}(-50,50).
-$$
+```
+
 
 The capacity-dependent component reflects the assumption that larger facilities are generally more expensive to establish. The land factor increases the opening cost of facilities located near the city centre, while the random component introduces additional variation between candidate sites.
 
@@ -676,40 +760,48 @@ This construction creates a trade-off between opening costs, available capacity 
 
 The unit transportation cost between facility $i$ and demand zone $j$ is proportional to their Euclidean distance:
 
-$$
+
+```math
 c_{ij}
 =
 2\|\boldsymbol{a}_i-\boldsymbol{b}_j\|_2.
-$$
+```
+
 
 The transportation cost coefficient is therefore 2 cost units per unit of demand per kilometre.
 
 The penalty for each unit of unmet demand is fixed at
 
-$$
+
+```math
 \pi=40.
-$$
+```
+
 
 The maximum possible distance between two points in the city is the length of the diagonal of the square:
 
-$$
+
+```math
 r_{\max}
 =
 \sqrt{10^2+10^2}
 =
 10\sqrt{2}.
-$$
+```
+
 
 Consequently,
 
-$$
+
+```math
 c_{ij}
 \leq
 20\sqrt{2}
 \approx 28.28
 <
 40=\pi.
-$$
+```
+
 
 Serving a unit of demand is therefore less expensive than leaving it unmet whenever suitable unused facility capacity is available.
 
@@ -725,9 +817,11 @@ Demand in each zone is modelled using a lognormal distribution. This ensures pos
 
 For zone $j$, let
 
-$$
+
+```math
 D_j=\exp(\mu_j+\sigma Z_j),
-$$
+```
+
 
 where $Z_j$ is marginally standard normal.
 
@@ -735,84 +829,106 @@ The parameters $\mu_j$ and $\sigma$ are chosen so that the mean demand equals th
 
 For a lognormal random variable,
 
-$$
+
+```math
 \mathbb{E}[D_j]
 =
 \exp\left(\mu_j+\frac{\sigma^2}{2}\right),
-$$
+```
+
 
 and
 
-$$
+
+```math
 \operatorname{Var}(D_j)
 =
 \left(\exp(\sigma^2)-1\right)
 \exp(2\mu_j+\sigma^2).
-$$
+```
+
 
 The coefficient of variation is defined as
 
-$$
+
+```math
 \mathrm{CV}
 =
 \frac{\sqrt{\operatorname{Var}(D_j)}}
 {\mathbb{E}[D_j]}.
-$$
+```
+
 
 Substituting the lognormal moments gives
 
-$$
+
+```math
 \mathrm{CV}^2
 =
 \exp(\sigma^2)-1.
-$$
+```
+
 
 The lognormal variance parameter is therefore
 
-$$
+
+```math
 \sigma^2
 =
 \log(1+\mathrm{CV}^2).
-$$
+```
+
 
 To obtain the required mean $m_j$, the location parameter is set to
 
-$$
+
+```math
 \mu_j
 =
 \log(m_j)-\frac{\sigma^2}{2}.
-$$
+```
+
 
 The coefficient of variation is fixed at
 
-$$
+
+```math
 \mathrm{CV}=0.4.
-$$
+```
+
 
 Hence,
 
-$$
+
+```math
 \sigma^2=\log(1.16),
-$$
+```
+
 
 and
 
-$$
+
+```math
 \sigma=\sqrt{\log(1.16)}
 \approx 0.3853.
-$$
+```
+
 
 Under this parameterization,
 
-$$
+
+```math
 \mathbb{E}[D_j]=m_j
-$$
+```
+
 
 and
 
-$$
+
+```math
 \operatorname{SD}(D_j)=0.4m_j.
-$$
+```
+
 
 Zones with higher mean demand therefore also have greater absolute demand variability, while their relative variability remains the same.
 
@@ -822,95 +938,115 @@ Demand fluctuations are not assumed to be independent across zones. Nearby zones
 
 Spatial dependence is introduced through the underlying Gaussian random vector
 
-$$
+
+```math
 \boldsymbol{Z}
 =
 (Z_1,\ldots,Z_{|J|})^\top
 \sim
 \mathcal{N}(\boldsymbol{0},R),
-$$
+```
+
 
 where $R$ is the correlation matrix.
 
 Let
 
-$$
+
+```math
 h_{jk}
 =
 \|\boldsymbol{b}_j-\boldsymbol{b}_k\|_2
-$$
+```
+
 
 denote the distance between demand zones $j$ and $k$.
 
 The correlation matrix is defined using an exponential spatial correlation function:
 
-$$
+
+```math
 R_{jk}
 =
 \exp\left(-\frac{h_{jk}}{\lambda}\right),
-$$
+```
+
 
 where $\lambda$ is the spatial correlation length.
 
 The correlation length is fixed at
 
-$$
+
+```math
 \lambda=3\text{ km}.
-$$
+```
+
 
 The correlation decreases with distance. At a separation of 3 km, for example,
 
-$$
+
+```math
 R_{jk}
 =
 \exp(-1)
 \approx 0.368.
-$$
+```
+
 
 At a separation of 6 km,
 
-$$
+
+```math
 R_{jk}
 =
 \exp(-2)
 \approx 0.135.
-$$
+```
+
 
 An important distinction is that $R$ describes the correlation of the underlying Gaussian variables and, equivalently, the correlation of log-demand:
 
-$$
+
+```math
 \operatorname{Corr}(\log D_j,\log D_k)
 =
 R_{jk}.
-$$
+```
+
 
 The correlation between the demand variables themselves is not exactly equal to $R_{jk}$ because of the nonlinear exponential transformation.
 
 For the specified lognormal model,
 
-$$
+
+```math
 \operatorname{Cov}(D_j,D_k)
 =
 m_jm_k
 \left[
 \exp(\sigma^2R_{jk})-1
 \right].
-$$
+```
+
 
 Since
 
-$$
+
+```math
 \operatorname{SD}(D_j)=m_j\mathrm{CV},
-$$
+```
+
 
 the demand correlation is
 
-$$
+
+```math
 \operatorname{Corr}(D_j,D_k)
 =
 \frac{\exp(\sigma^2R_{jk})-1}
 {\exp(\sigma^2)-1}.
-$$
+```
+
 
 At a separation of 3 km, the correlation between the underlying Gaussian variables is approximately 0.368, while the corresponding correlation between the demand variables is approximately 0.351.
 
@@ -922,60 +1058,74 @@ Demand scenarios are generated using the Cholesky factorization of the spatial c
 
 For the ideal correlation model, let
 
-$$
+
+```math
 R=LL^\top,
-$$
+```
+
 
 where $L$ is a lower triangular matrix.
 
 Generate a vector of independent standard normal random variables,
 
-$$
+
+```math
 \boldsymbol{\xi}
 \sim
 \mathcal{N}(\boldsymbol{0},I_{|J|}),
-$$
+```
+
 
 where $I_{|J|}$ denotes the identity matrix of dimension $|J|$.
 
 The transformation
 
-$$
+
+```math
 \boldsymbol{Z}=L\boldsymbol{\xi}
-$$
+```
+
 
 produces a Gaussian vector with the required covariance structure, since
 
-$$
+
+```math
 \mathbb{E}[\boldsymbol{Z}]
 =
 \boldsymbol{0}
-$$
+```
+
 
 and
 
-$$
+
+```math
 \operatorname{Cov}(\boldsymbol{Z})
 =
 L I_{|J|}L^\top
 =
 R.
-$$
+```
+
 
 The corresponding demand vector is obtained by applying the lognormal transformation componentwise:
 
-$$
+
+```math
 D_j=\exp(\mu_j+\sigma Z_j),
 \qquad j\in J.
-$$
+```
+
 
 A demand scenario is therefore a complete realization of demand across all 40 zones:
 
-$$
+
+```math
 \boldsymbol{d}^{(s)}
 =
 (d_{1s},\ldots,d_{|J|s})^\top.
-$$
+```
+
 
 Repeating this procedure $N$ times produces the scenario sample used in the SAA formulation.
 
@@ -983,11 +1133,13 @@ The scenarios are generated independently of one another, while demand values wi
 
 In the implementation, a small diagonal perturbation is added before computing the Cholesky factorization:
 
-$$
+
+```math
 R_{\varepsilon}
 =
 R+10^{-8}I_{|J|}.
-$$
+```
+
 
 This is a numerical safeguard against factorization difficulties. It increases the diagonal entries by $10^{-8}$ and therefore introduces a negligible perturbation to the intended marginal moments and correlation structure. The analytical expressions in this section refer to the unperturbed model.
 
@@ -999,31 +1151,38 @@ Spatial dependence affects not only the relationship between individual demand z
 
 Define the total demand in the city as
 
-$$
+
+```math
 T=\sum_{j\in J}D_j.
-$$
+```
+
 
 Its expected value is
 
-$$
+
+```math
 \mathbb{E}[T]
 =
 \sum_{j\in J}m_j.
-$$
+```
+
 
 Its variance is
 
-$$
+
+```math
 \operatorname{Var}(T)
 =
 \sum_{j\in J}\operatorname{Var}(D_j)
 +
 2\sum_{j<k}\operatorname{Cov}(D_j,D_k).
-$$
+```
+
 
 Using the covariance expression for the lognormal model gives
 
-$$
+
+```math
 \operatorname{Var}(T)
 =
 \sum_{j\in J}\sum_{k\in J}
@@ -1031,11 +1190,13 @@ m_jm_k
 \left[
 \exp(\sigma^2R_{jk})-1
 \right].
-$$
+```
+
 
 The standard deviation of total demand is therefore
 
-$$
+
+```math
 \operatorname{SD}(T)
 =
 \sqrt{
@@ -1045,16 +1206,19 @@ m_jm_k
 \exp(\sigma^2R_{jk})-1
 \right]
 }.
-$$
+```
+
 
 If demand were independent across zones, the covariance terms for distinct zones would vanish. The standard deviation of total demand would then reduce to
 
-$$
+
+```math
 \operatorname{SD}_{\mathrm{ind}}(T)
 =
 \mathrm{CV}
 \sqrt{\sum_{j\in J}m_j^2}.
-$$
+```
+
 
 For city 2024, the demand-model verification produced the following results:
 
@@ -1144,17 +1308,21 @@ Subsequent implementation changes, computational deviations and additional explo
 
 The main investigation is conducted using city 2024, with five scenario sample sizes:
 
-$$
+
+```math
 N\in\{10,20,50,100,200\}.
-$$
+```
+
 
 For each value of $N$, 50 independently generated training samples are used. Each training sample defines a separate SAA problem.
 
 Two additional cities, generated using seeds 2025 and 2026, are investigated at three common scenario sample sizes:
 
-$$
+
+```math
 N\in\{10,50,100\}.
-$$
+```
+
 
 Each scenario count again uses 50 independent training repetitions.
 
@@ -1179,7 +1347,8 @@ Let $c$ denote the city seed, $N$ the number of training scenarios and $r$ the r
 
 The training sample associated with a particular experimental run is denoted by
 
-$$
+
+```math
 \mathcal{D}_{c,N,r}
 =
 \left\{
@@ -1187,7 +1356,8 @@ $$
 \ldots,
 \boldsymbol{d}_{c,N,r}^{(N)}
 \right\}.
-$$
+```
+
 
 Each demand vector is generated from the joint demand distribution described in Section 4.
 
@@ -1211,7 +1381,8 @@ For each training sample $\mathcal{D}_{c,N,r}$, the deterministic equivalent for
 
 Let
 
-$$
+
+```math
 \widehat{F}_{c,N,r}(\boldsymbol{y})
 =
 \sum_{i\in I}f_i y_i
@@ -1222,29 +1393,34 @@ Q\left(
 \boldsymbol{y},
 \boldsymbol{d}_{c,N,r}^{(s)}
 \right)
-$$
+```
+
 
 denote the SAA objective associated with that training sample. The city-specific model parameters and recourse function are implicit in this notation.
 
 The selected facility configuration is denoted by
 
-$$
+
+```math
 \widehat{\boldsymbol{y}}_{c,N,r}
 \in
 \operatorname*{arg\,min}_{\boldsymbol{y}\in\{0,1\}^{|I|}}
 \widehat{F}_{c,N,r}(\boldsymbol{y}).
-$$
+```
+
 
 The corresponding optimal SAA objective value is
 
-$$
+
+```math
 \widehat{v}_{c,N,r}
 =
 \widehat{F}_{c,N,r}
 \left(
 \widehat{\boldsymbol{y}}_{c,N,r}
 \right).
-$$
+```
+
 
 In the computational implementation, these quantities are obtained subject to the solver's numerical and optimality tolerances.
 
@@ -1283,15 +1459,18 @@ As a result, the three cities should not be treated as statistically independent
 
 For each city, a single final evaluation sample containing
 
-$$
+
+```math
 M=10{,}000
-$$
+```
+
 
 demand scenarios is generated independently of the training and reference samples.
 
 Let
 
-$$
+
+```math
 \mathcal{E}_c
 =
 \left\{
@@ -1299,13 +1478,15 @@ $$
 \ldots,
 \widetilde{\boldsymbol{d}}_c^{(M)}
 \right\}
-$$
+```
+
 
 denote this sample.
 
 For a fixed facility configuration $\boldsymbol{y}$, its out-of-sample cost is estimated by
 
-$$
+
+```math
 \widetilde{F}_c(\boldsymbol{y})
 =
 \sum_{i\in I}f_i y_i
@@ -1316,7 +1497,8 @@ Q\left(
 \boldsymbol{y},
 \widetilde{\boldsymbol{d}}_c^{(s)}
 \right).
-$$
+```
+
 
 Every facility configuration belonging to the same city is evaluated on the same final demand scenarios.
 
@@ -1388,11 +1570,13 @@ The four-worker configuration produced the shortest observed batch execution tim
 
 Using the pilot batch time, the projected execution time for 50 repetitions at $N=200$ was
 
-$$
+
+```math
 \frac{50}{4}\times65
 =
 812.5\text{ seconds},
-$$
+```
+
 
 or approximately 13.5 minutes.
 
@@ -1465,7 +1649,8 @@ The mean difference between realized and promised cost is expected to be positiv
 
 For a given training repetition, this difference is defined as
 
-$$
+
+```math
 G_{c,N,r}
 =
 \widetilde{F}_c
@@ -1474,18 +1659,21 @@ G_{c,N,r}
 \right)
 -
 \widehat{v}_{c,N,r}.
-$$
+```
+
 
 The theoretical motivation follows from the distinction between minimizing a sampled objective and evaluating the resulting configuration under the underlying demand distribution.
 
 For a fixed city, let
 
-$$
+
+```math
 v^*
 =
 \min_{\boldsymbol{y}\in\{0,1\}^{|I|}}
 F(\boldsymbol{y})
-$$
+```
+
 
 denote the optimal value of the original stochastic optimization problem.
 
@@ -1493,29 +1681,34 @@ Let $\boldsymbol{y}^*$ be a corresponding optimal configuration.
 
 For any training sample, the optimal SAA value satisfies
 
-$$
+
+```math
 \widehat{v}_N
 =
 \min_{\boldsymbol{y}}
 \widehat{F}_N(\boldsymbol{y})
 \leq
 \widehat{F}_N(\boldsymbol{y}^*).
-$$
+```
+
 
 Taking expectations over independently generated training samples gives
 
-$$
+
+```math
 \mathbb{E}[\widehat{v}_N]
 \leq
 \mathbb{E}
 \left[
 \widehat{F}_N(\boldsymbol{y}^*)
 \right].
-$$
+```
+
 
 For a fixed configuration, the sample-average objective is an unbiased estimator of its population expected cost. Hence,
 
-$$
+
+```math
 \mathbb{E}
 \left[
 \widehat{F}_N(\boldsymbol{y}^*)
@@ -1524,33 +1717,41 @@ $$
 F(\boldsymbol{y}^*)
 =
 v^*.
-$$
+```
+
 
 It follows that
 
-$$
+
+```math
 \mathbb{E}[\widehat{v}_N]\leq v^*.
-$$
+```
+
 
 Furthermore, since $\widehat{\boldsymbol{y}}_N$ is a feasible configuration for the original stochastic problem,
 
-$$
+
+```math
 F(\widehat{\boldsymbol{y}}_N)\geq v^*.
-$$
+```
+
 
 Taking expectations gives
 
-$$
+
+```math
 \mathbb{E}
 \left[
 F(\widehat{\boldsymbol{y}}_N)
 \right]
 \geq v^*.
-$$
+```
+
 
 Combining these inequalities yields
 
-$$
+
+```math
 \mathbb{E}[\widehat{v}_N]
 \leq
 v^*
@@ -1559,11 +1760,13 @@ v^*
 \left[
 F(\widehat{\boldsymbol{y}}_N)
 \right].
-$$
+```
+
 
 Consequently,
 
-$$
+
+```math
 \mathbb{E}
 \left[
 F(\widehat{\boldsymbol{y}}_N)
@@ -1571,7 +1774,8 @@ F(\widehat{\boldsymbol{y}}_N)
 \widehat{v}_N
 \right]
 \geq 0.
-$$
+```
+
 
 When the evaluation sample is independent of the training sample, the estimated out-of-sample cost is conditionally unbiased for the population expected cost of the selected configuration.
 
@@ -1587,7 +1791,8 @@ Let $\boldsymbol{y}_c^{\mathrm{ref}}$ denote the reference configuration for cit
 
 The relative excess cost of a selected configuration is defined as
 
-$$
+
+```math
 E_{c,N,r}^{\mathrm{rel}}
 =
 100
@@ -1607,7 +1812,8 @@ E_{c,N,r}^{\mathrm{rel}}
 \boldsymbol{y}_c^{\mathrm{ref}}
 \right)
 }.
-$$
+```
+
 
 The hypothesis is assessed using the median of these values across the 50 training repetitions at each experimental setting.
 
@@ -1619,13 +1825,16 @@ This hypothesis concerns typical performance and does not imply that every selec
 
 The standard deviation of the promised cost across independent training repetitions is expected to decrease approximately at the rate
 
-$$
+
+```math
 \frac{1}{\sqrt{N}}.
-$$
+```
+
 
 For a fixed facility configuration $\boldsymbol{y}$, the variance of its sample-average objective is
 
-$$
+
+```math
 \operatorname{Var}
 \left(
 \widehat{F}_N(\boldsymbol{y})
@@ -1637,13 +1846,15 @@ $$
 Q(\boldsymbol{y},\boldsymbol{D})
 \right)
 }{N},
-$$
+```
+
 
 provided that the demand scenarios are independent and the recourse cost has finite variance.
 
 The corresponding standard deviation is
 
-$$
+
+```math
 \operatorname{SD}
 \left(
 \widehat{F}_N(\boldsymbol{y})
@@ -1655,7 +1866,8 @@ $$
 Q(\boldsymbol{y},\boldsymbol{D})
 \right)
 }{\sqrt{N}}.
-$$
+```
+
 
 The finite-variance condition holds for the demand model considered here because the recourse cost is bounded above by a constant multiple of total demand, and the lognormal demand variables have finite second moments.
 
@@ -1665,9 +1877,11 @@ The inverse-square-root relationship is therefore treated as an empirical sampli
 
 To examine this relationship, the product
 
-$$
+
+```math
 s_N\sqrt{N}
-$$
+```
+
 
 is calculated, where $s_N$ is the sample standard deviation of the promised costs across the training repetitions at scenario count $N$.
 
@@ -1705,21 +1919,27 @@ All three configurations are subsequently evaluated on the same independent fina
 
 The feasible first-stage decision space is
 
-$$
+
+```math
 \mathcal{Y}=\{0,1\}^{|I|}.
-$$
+```
+
 
 Since each candidate facility can be either open or closed, the total number of possible facility configurations is
 
-$$
+
+```math
 |\mathcal{Y}|=2^{|I|}.
-$$
+```
+
 
 For the instances considered in this investigation, there are 12 candidate facilities. Consequently,
 
-$$
+
+```math
 |\mathcal{Y}|=2^{12}=4096.
-$$
+```
+
 
 This includes the configuration in which all facilities are closed and the configuration in which all facilities are open.
 
@@ -1735,15 +1955,18 @@ A screening and refinement procedure is therefore used to reduce the computation
 
 For each city, a reference sample containing
 
-$$
+
+```math
 M_{\mathrm{ref}}=5000
-$$
+```
+
 
 demand scenarios is generated using random seed 303.
 
 Let
 
-$$
+
+```math
 \mathcal{R}_c
 =
 \left\{
@@ -1751,7 +1974,8 @@ $$
 \ldots,
 \boldsymbol{d}_{c,\mathrm{ref}}^{(5000)}
 \right\}
-$$
+```
+
 
 denote the reference sample for city $c$.
 
@@ -1759,7 +1983,8 @@ This sample is generated separately from the training, development and final eva
 
 For a given facility configuration $\boldsymbol{y}$, define its estimated total cost on the first $m$ reference scenarios as
 
-$$
+
+```math
 F_{c,m}^{\mathrm{ref}}(\boldsymbol{y})
 =
 \sum_{i\in I}f_i y_i
@@ -1770,7 +1995,8 @@ Q\left(
 \boldsymbol{y},
 \boldsymbol{d}_{c,\mathrm{ref}}^{(s)}
 \right).
-$$
+```
+
 
 The reference-plan construction uses this cost function at two sample sizes: $m=100$ for the initial screening and $m=5000$ for the final refinement.
 
@@ -1784,7 +2010,8 @@ All 4,096 feasible facility configurations are evaluated on the first 100 scenar
 
 The screening cost of configuration $\boldsymbol{y}$ is
 
-$$
+
+```math
 F_{c,100}^{\mathrm{ref}}(\boldsymbol{y})
 =
 \sum_{i\in I}f_i y_i
@@ -1795,7 +2022,8 @@ Q\left(
 \boldsymbol{y},
 \boldsymbol{d}_{c,\mathrm{ref}}^{(s)}
 \right).
-$$
+```
+
 
 The configurations are ranked in increasing order of their screening costs.
 
@@ -1803,11 +2031,13 @@ Let $\mathcal{A}_c$ denote the set of the 50 configurations with the lowest scre
 
 Then
 
-$$
+
+```math
 \mathcal{A}_c\subset\mathcal{Y},
 \qquad
 |\mathcal{A}_c|=50.
-$$
+```
+
 
 The remaining 4,046 configurations are excluded from further evaluation during reference-plan construction.
 
@@ -1817,7 +2047,8 @@ Each configuration in $\mathcal{A}_c$ is evaluated on the complete reference sam
 
 The estimated cost is
 
-$$
+
+```math
 F_{c,5000}^{\mathrm{ref}}(\boldsymbol{y})
 =
 \sum_{i\in I}f_i y_i
@@ -1828,16 +2059,19 @@ Q\left(
 \boldsymbol{y},
 \boldsymbol{d}_{c,\mathrm{ref}}^{(s)}
 \right).
-$$
+```
+
 
 The reference configuration is selected as
 
-$$
+
+```math
 \boldsymbol{y}_c^{\mathrm{ref}}
 \in
 \operatorname*{arg\,min}_{\boldsymbol{y}\in\mathcal{A}_c}
 F_{c,5000}^{\mathrm{ref}}(\boldsymbol{y}).
-$$
+```
+
 
 The first 100 scenarios used during screening are contained in the complete reference sample. The refinement sample is therefore not independent of the screening sample.
 
@@ -1849,34 +2083,40 @@ Independent evaluation is performed subsequently using the final evaluation samp
 
 Evaluating all 4,096 configurations on all 5,000 reference scenarios would involve
 
-$$
+
+```math
 4096\times5000
 =
 20{,}480{,}000
-$$
+```
+
 
 configuration-scenario cost evaluations.
 
 The screening and refinement procedure instead involves
 
-$$
+
+```math
 4096\times100
 +
 50\times5000
 =
 659{,}600
-$$
+```
+
 
 configuration-scenario cost evaluations, counting the screening scenarios again during refinement.
 
 The nominal reduction in the number of evaluations is therefore
 
-$$
+
+```math
 100\left(
 1-\frac{659{,}600}{20{,}480{,}000}
 \right)
 \approx96.78\%.
-$$
+```
+
 
 This corresponds to approximately 31 times fewer configuration-scenario evaluations than exhaustive evaluation on the complete reference sample.
 
@@ -1908,7 +2148,8 @@ Let $\boldsymbol{y}_c^{\mathrm{excl}}$ denote the excluded configuration with th
 
 The screening margin is defined as
 
-$$
+
+```math
 \Delta_c^{\mathrm{screen}}
 =
 F_{c,100}^{\mathrm{ref}}
@@ -1920,7 +2161,8 @@ F_{c,100}^{\mathrm{ref}}
 \left(
 \boldsymbol{y}_c^{\mathrm{ref}}
 \right).
-$$
+```
+
 
 The margin measures the difference between the screening cost of the best excluded configuration and that of the final reference configuration.
 
@@ -1932,7 +2174,8 @@ However, the magnitude of the margin alone does not account for variability in t
 
 For a fixed city, define the total cost of configuration $\boldsymbol{y}$ under reference scenario $s$ as
 
-$$
+
+```math
 C_s(\boldsymbol{y})
 =
 \sum_{i\in I}f_i y_i
@@ -1941,32 +2184,38 @@ Q\left(
 \boldsymbol{y},
 \boldsymbol{d}_{\mathrm{ref}}^{(s)}
 \right).
-$$
+```
+
 
 For an excluded configuration $\boldsymbol{y}$, define its paired cost difference relative to the reference configuration as
 
-$$
+
+```math
 \delta_s(\boldsymbol{y})
 =
 C_s(\boldsymbol{y})
 -
 C_s(\boldsymbol{y}^{\mathrm{ref}}),
 \qquad s=1,\ldots,100.
-$$
+```
+
 
 The mean paired difference is
 
-$$
+
+```math
 \overline{\delta}(\boldsymbol{y})
 =
 \frac{1}{100}
 \sum_{s=1}^{100}
 \delta_s(\boldsymbol{y}).
-$$
+```
+
 
 Its sample standard deviation is
 
-$$
+
+```math
 s_{\delta}(\boldsymbol{y})
 =
 \sqrt{
@@ -1978,22 +2227,26 @@ s_{\delta}(\boldsymbol{y})
 \overline{\delta}(\boldsymbol{y})
 \right]^2
 }.
-$$
+```
+
 
 The paired standard error is
 
-$$
+
+```math
 \operatorname{SE}
 \left(
 \overline{\delta}(\boldsymbol{y})
 \right)
 =
 \frac{s_{\delta}(\boldsymbol{y})}{\sqrt{100}}.
-$$
+```
+
 
 The standardized screening difference used in the implementation is defined as
 
-$$
+
+```math
 z_{\mathrm{screen}}(\boldsymbol y)=
 \begin{cases}
 \displaystyle
@@ -2003,17 +2256,20 @@ z_{\mathrm{screen}}(\boldsymbol y)=
 +\infty,
 & \operatorname{SE}(\overline{\delta}(\boldsymbol y))=0.
 \end{cases}
-$$
+```
+
 Assigning positive infinity when the paired standard error is zero is a computational convention that avoids division by zero. The strictly positive screening margins observed in all three cities rule out exact mean-cost ties between the reference configuration and excluded configurations in the reported experiments.
 
 The minimum standardized screening difference is recorded across all excluded configurations.
 
-$$
+
+```math
 z_{\min}
 =
 \min_{\boldsymbol{y}\in\mathcal{Y}\setminus\mathcal{A}_c}
 z_{\mathrm{screen}}(\boldsymbol{y}).
-$$
+```
+
 
 This diagnostic identifies the excluded configuration with the smallest standardized separation from the reference configuration.
 
@@ -2031,7 +2287,8 @@ Let $\boldsymbol{y}_c^{\mathrm{ru}}$ denote this configuration.
 
 The runner-up cost difference is
 
-$$
+
+```math
 \Delta_c^{\mathrm{ru}}
 =
 F_{c,5000}^{\mathrm{ref}}
@@ -2043,22 +2300,26 @@ F_{c,5000}^{\mathrm{ref}}
 \left(
 \boldsymbol{y}_c^{\mathrm{ref}}
 \right).
-$$
+```
+
 
 To assess the Monte Carlo variability associated with this difference, paired scenario-level costs are calculated on the complete reference sample:
 
-$$
+
+```math
 \delta_s^{\mathrm{ru}}
 =
 C_s(\boldsymbol{y}_c^{\mathrm{ru}})
 -
 C_s(\boldsymbol{y}_c^{\mathrm{ref}}),
 \qquad s=1,\ldots,5000.
-$$
+```
+
 
 The mean paired difference is
 
-$$
+
+```math
 \overline{\delta}^{\mathrm{ru}}
 =
 \frac{1}{5000}
@@ -2066,18 +2327,21 @@ $$
 \delta_s^{\mathrm{ru}}
 =
 \Delta_c^{\mathrm{ru}}.
-$$
+```
+
 
 Its paired standard error is
 
-$$
+
+```math
 \operatorname{SE}
 \left(
 \Delta_c^{\mathrm{ru}}
 \right)
 =
 \frac{s_{\mathrm{ru}}}{\sqrt{5000}},
-$$
+```
+
 
 where $s_{\mathrm{ru}}$ is the sample standard deviation of the paired cost differences.
 
@@ -2162,30 +2426,36 @@ The deterministic mean-demand benchmark replaces the uncertain demand vector wit
 
 Let
 
-$$
+
+```math
 \overline{\boldsymbol{d}}
 =
 (m_j)_{j\in J}
-$$
+```
+
 
 denote the vector of mean demands specified by the city generator.
 
 The deterministic benchmark solves
 
-$$
+
+```math
 \min_{\boldsymbol{y}\in\mathcal{Y}}
 \left\{
 \sum_{i\in I}f_i y_i
 +
 Q(\boldsymbol{y},\overline{\boldsymbol{d}})
 \right\}.
-$$
+```
+
 
 The selected configuration is denoted by
 
-$$
+
+```math
 \boldsymbol{y}_c^{\mathrm{MD}}.
-$$
+```
+
 
 This is equivalent to solving the deterministic equivalent formulation with a single demand scenario equal to the mean demand vector.
 
@@ -2193,7 +2463,8 @@ The benchmark represents a planning approach in which the decision maker account
 
 In general,
 
-$$
+
+```math
 Q\left(
 \boldsymbol{y},
 \mathbb{E}[\boldsymbol{D}]
@@ -2203,13 +2474,15 @@ Q\left(
 \left[
 Q(\boldsymbol{y},\boldsymbol{D})
 \right].
-$$
+```
+
 
 For the present linear recourse formulation, the recourse function is convex with respect to the demand vector for a fixed facility configuration.
 
 Consequently, Jensen's inequality gives
 
-$$
+
+```math
 Q\left(
 \boldsymbol{y},
 \mathbb{E}[\boldsymbol{D}]
@@ -2219,7 +2492,8 @@ Q\left(
 \left[
 Q(\boldsymbol{y},\boldsymbol{D})
 \right].
-$$
+```
+
 
 The operating cost calculated at mean demand may therefore underestimate the expected operating cost under uncertain demand.
 
@@ -2235,37 +2509,46 @@ The second benchmark is a simple heuristic based on facility-opening cost per un
 
 For each candidate facility, define
 
-$$
+
+```math
 g_i=\frac{f_i}{K_i}.
-$$
+```
+
 
 The facilities are ranked in increasing order of $g_i$.
 
 Let
 
-$$
+
+```math
 i_1,i_2,\ldots,i_{|I|}
-$$
+```
+
 
 denote the resulting order, so that
 
-$$
+
+```math
 g_{i_1}\leq g_{i_2}\leq\cdots\leq g_{i_{|I|}}.
-$$
+```
+
 
 The expected total demand is
 
-$$
+
+```math
 \overline{T}
 =
 \sum_{j\in J}m_j.
-$$
+```
+
 
 Facilities are opened sequentially according to the ranking until their combined capacity is at least equal to expected total demand.
 
 Provided that the total candidate capacity is sufficient, the number of facilities opened is
 
-$$
+
+```math
 k^*
 =
 \min
@@ -2275,24 +2558,29 @@ k:
 \geq
 \overline{T}
 \right\}.
-$$
+```
+
 
 The corresponding facility-opening decisions are
 
-$$
+
+```math
 y_i^{\mathrm{G}}
 =
 \begin{cases}
 1, & i\in\{i_1,\ldots,i_{k^*}\},\\
 0, & \text{otherwise}.
 \end{cases}
-$$
+```
+
 
 The resulting configuration is denoted by
 
-$$
+
+```math
 \boldsymbol{y}_c^{\mathrm{G}}.
-$$
+```
+
 
 The heuristic prioritizes facilities that provide capacity at a relatively low fixed opening cost.
 
@@ -2336,7 +2624,8 @@ All configurations are evaluated on the same 10,000 final demand scenarios withi
 
 The relative excess cost of a benchmark configuration $\boldsymbol{y}_c^{\mathrm{B}}$ is calculated as
 
-$$
+
+```math
 100
 \frac{
 \widetilde{F}_c(\boldsymbol{y}_c^{\mathrm{B}})
@@ -2345,7 +2634,8 @@ $$
 }{
 \widetilde{F}_c(\boldsymbol{y}_c^{\mathrm{ref}})
 }.
-$$
+```
+
 
 The mean-demand configurations have estimated out-of-sample costs between 6.32% and 10.43% higher than the corresponding reference configurations.
 
@@ -2398,9 +2688,11 @@ For each city $c$ and scenario sample size $N$, let $R$ denote the number of suc
 
 All optimization runs in the present investigation returned solver status 0. Consequently,
 
-$$
+
+```math
 R=50
-$$
+```
+
 
 for every investigated city-size combination.
 
@@ -2435,7 +2727,8 @@ Since the first-stage decision variables are binary, structural differences can 
 
 For each training repetition, define the indicator variable
 
-$$
+
+```math
 A_{c,N,r}
 =
 \begin{cases}
@@ -2445,23 +2738,28 @@ A_{c,N,r}
 \boldsymbol{y}_c^{\mathrm{ref}},\\
 0, & \text{otherwise}.
 \end{cases}
-$$
+```
+
 
 The number of repetitions selecting the reference configuration is
 
-$$
+
+```math
 k_{c,N}
 =
 \sum_{r=1}^{R}A_{c,N,r}.
-$$
+```
+
 
 The observed reference-selection proportion is
 
-$$
+
+```math
 \widehat{p}_{c,N}
 =
 \frac{k_{c,N}}{R}.
-$$
+```
+
 
 This quantity estimates the probability that an independently generated training sample of size $N$ produces the reference configuration, conditional on the fixed city and reference configuration.
 
@@ -2475,7 +2773,8 @@ Furthermore, a low reference-selection proportion does not necessarily indicate 
 
 The number of distinct facility configurations obtained across the training repetitions is defined as
 
-$$
+
+```math
 U_{c,N}
 =
 \left|
@@ -2485,21 +2784,26 @@ U_{c,N}
 r=1,\ldots,R
 \right\}
 \right|.
-$$
+```
+
 
 This measure records how many different facility configurations are selected at a given scenario count.
 
 Its possible values satisfy
 
-$$
+
+```math
 1\leq U_{c,N}\leq\min(R,2^{|I|}).
-$$
+```
+
 
 Since there are 50 training repetitions and 4,096 feasible configurations,
 
-$$
+
+```math
 1\leq U_{c,N}\leq50.
-$$
+```
+
 
 A value of one indicates that all training repetitions produce the same facility configuration.
 
@@ -2513,7 +2817,8 @@ However, it does not distinguish between configurations that differ by a single 
 
 The Hamming distance between a selected configuration and the reference configuration is defined as
 
-$$
+
+```math
 H_{c,N,r}
 =
 \sum_{i\in I}
@@ -2522,7 +2827,8 @@ H_{c,N,r}
 -
 y_{c,i}^{\mathrm{ref}}
 \right|.
-$$
+```
+
 
 Since the decision variables are binary, each term contributes either zero or one.
 
@@ -2530,17 +2836,20 @@ The distance therefore counts the number of candidate facilities whose opening d
 
 Equivalently, let
 
-$$
+
+```math
 S(\boldsymbol{y})
 =
 \{i\in I:y_i=1\}
-$$
+```
+
 
 denote the set of open facilities in configuration $\boldsymbol{y}$.
 
 The Hamming distance can then be expressed as
 
-$$
+
+```math
 H_{c,N,r}
 =
 \left|
@@ -2548,27 +2857,34 @@ S(\widehat{\boldsymbol{y}}_{c,N,r})
 \triangle
 S(\boldsymbol{y}_c^{\mathrm{ref}})
 \right|,
-$$
+```
+
 
 where $\triangle$ denotes the symmetric difference between two sets.
 
 For example, consider the configurations
 
-$$
+
+```math
 S_1=\{1,3,7,9,10\}
-$$
+```
+
 
 and
 
-$$
+
+```math
 S_2=\{0,1,3,9,10\}.
-$$
+```
+
 
 Their symmetric difference is
 
-$$
+
+```math
 S_1\triangle S_2=\{0,7\}.
-$$
+```
+
 
 Hence, their Hamming distance is two.
 
@@ -2576,18 +2892,22 @@ Although the configurations contain the same number of open facilities, replacin
 
 The mean Hamming distance across the training repetitions is
 
-$$
+
+```math
 \overline{H}_{c,N}
 =
 \frac{1}{R}
 \sum_{r=1}^{R}H_{c,N,r}.
-$$
+```
+
 
 For the present instances,
 
-$$
+
+```math
 0\leq H_{c,N,r}\leq12.
-$$
+```
+
 
 A mean Hamming distance close to zero indicates that the selected configurations generally resemble the reference configuration.
 
@@ -2599,13 +2919,15 @@ It does not, however, account for differences in facility capacities, geographic
 
 For each candidate facility $i$, its observed selection frequency is
 
-$$
+
+```math
 \widehat{q}_{c,N,i}
 =
 \frac{1}{R}
 \sum_{r=1}^{R}
 \widehat{y}_{c,N,r,i}.
-$$
+```
+
 
 This quantity estimates the probability that facility $i$ is opened when the SAA problem is solved using an independently generated training sample of size $N$.
 
@@ -2619,14 +2941,16 @@ These frequencies complement configuration-level measures by identifying which i
 
 They also satisfy the identity
 
-$$
+
+```math
 \sum_{i\in I}\widehat{q}_{c,N,i}
 =
 \frac{1}{R}
 \sum_{r=1}^{R}
 \sum_{i\in I}
 \widehat{y}_{c,N,r,i}.
-$$
+```
+
 
 The sum of the facility-selection frequencies is therefore equal to the average number of open facilities across the training repetitions.
 
@@ -2638,18 +2962,21 @@ The promised cost is the objective value obtained when the selected facility con
 
 For repetition $r$, it is defined as
 
-$$
+
+```math
 P_{c,N,r}
 =
 \widehat{F}_{c,N,r}
 \left(
 \widehat{\boldsymbol{y}}_{c,N,r}
 \right).
-$$
+```
+
 
 Expanding the sampled objective gives
 
-$$
+
+```math
 P_{c,N,r}
 =
 \sum_{i\in I}
@@ -2661,7 +2988,8 @@ Q\left(
 \widehat{\boldsymbol{y}}_{c,N,r},
 \boldsymbol{d}_{c,N,r}^{(s)}
 \right).
-$$
+```
+
 
 The promised cost includes both the fixed facility-opening cost and the average recourse cost estimated using the training scenarios.
 
@@ -2675,18 +3003,21 @@ The realized cost is obtained by evaluating the selected facility configuration 
 
 It is defined as
 
-$$
+
+```math
 C_{c,N,r}
 =
 \widetilde{F}_c
 \left(
 \widehat{\boldsymbol{y}}_{c,N,r}
 \right),
-$$
+```
+
 
 or, equivalently,
 
-$$
+
+```math
 C_{c,N,r}
 =
 \sum_{i\in I}
@@ -2698,13 +3029,16 @@ Q\left(
 \widehat{\boldsymbol{y}}_{c,N,r},
 \widetilde{\boldsymbol{d}}_c^{(s)}
 \right),
-$$
+```
+
 
 where
 
-$$
+
+```math
 M=10000.
-$$
+```
+
 
 During this evaluation, the facility-opening decisions remain fixed. Only the second-stage allocation and unmet-demand decisions are optimized for each evaluation scenario.
 
@@ -2718,16 +3052,19 @@ Because all configurations within a city are evaluated on the same final scenari
 
 The mean promised cost across the training repetitions is
 
-$$
+
+```math
 \overline{P}_{c,N}
 =
 \frac{1}{R}
 \sum_{r=1}^{R}P_{c,N,r}.
-$$
+```
+
 
 The corresponding sample standard deviation is
 
-$$
+
+```math
 s_{P,c,N}
 =
 \sqrt{
@@ -2737,20 +3074,24 @@ s_{P,c,N}
 P_{c,N,r}-\overline{P}_{c,N}
 \right)^2
 }.
-$$
+```
+
 
 Similarly, the mean realized cost is
 
-$$
+
+```math
 \overline{C}_{c,N}
 =
 \frac{1}{R}
 \sum_{r=1}^{R}C_{c,N,r},
-$$
+```
+
 
 and its sample standard deviation is
 
-$$
+
+```math
 s_{C,c,N}
 =
 \sqrt{
@@ -2760,7 +3101,8 @@ s_{C,c,N}
 C_{c,N,r}-\overline{C}_{c,N}
 \right)^2
 }.
-$$
+```
+
 
 The mean promised cost describes the average objective value obtained from the sampled optimization problems.
 
@@ -2778,11 +3120,13 @@ The optimism gap measures the discrepancy between the cost estimated during opti
 
 For each training repetition, it is defined as
 
-$$
+
+```math
 G_{c,N,r}
 =
 C_{c,N,r}-P_{c,N,r}.
-$$
+```
+
 
 A positive gap indicates that the sampled optimization problem underestimated the cost subsequently estimated on the final evaluation sample.
 
@@ -2794,7 +3138,8 @@ Since the facility configuration is unchanged during evaluation, the fixed openi
 
 Consequently,
 
-$$
+
+```math
 G_{c,N,r}
 =
 \frac{1}{M}
@@ -2810,7 +3155,8 @@ Q\left(
 \widehat{\boldsymbol{y}}_{c,N,r},
 \boldsymbol{d}_{c,N,r}^{(s)}
 \right).
-$$
+```
+
 
 The gap therefore measures the difference between the average recourse cost estimated on the evaluation scenarios and that estimated on the training scenarios.
 
@@ -2818,26 +3164,31 @@ The gap therefore measures the difference between the average recourse cost esti
 
 The mean gap is
 
-$$
+
+```math
 \overline{G}_{c,N}
 =
 \frac{1}{R}
 \sum_{r=1}^{R}G_{c,N,r}.
-$$
+```
+
 
 By linearity,
 
-$$
+
+```math
 \overline{G}_{c,N}
 =
 \overline{C}_{c,N}
 -
 \overline{P}_{c,N}.
-$$
+```
+
 
 The sample standard deviation of the gaps is
 
-$$
+
+```math
 s_{G,c,N}
 =
 \sqrt{
@@ -2847,18 +3198,21 @@ s_{G,c,N}
 G_{c,N,r}-\overline{G}_{c,N}
 \right)^2
 }.
-$$
+```
+
 
 The estimated standard error of the mean gap is
 
-$$
+
+```math
 \operatorname{SE}
 \left(
 \overline{G}_{c,N}
 \right)
 =
 \frac{s_{G,c,N}}{\sqrt{R}}.
-$$
+```
+
 
 This standard error is calculated from the repetition-level gaps rather than by treating the promised and realized costs as independent samples.
 
@@ -2866,7 +3220,8 @@ The reason is that both costs correspond to the same selected facility configura
 
 The variance of their difference satisfies
 
-$$
+
+```math
 \operatorname{Var}(C-P)
 =
 \operatorname{Var}(C)
@@ -2874,7 +3229,8 @@ $$
 \operatorname{Var}(P)
 -
 2\operatorname{Cov}(C,P).
-$$
+```
+
 
 Calculating the gaps directly preserves this dependence.
 
@@ -2884,7 +3240,8 @@ The reported confidence interval for the mean gap is obtained using the percenti
 
 The observed proportion of training repetitions with negative gaps is
 
-$$
+
+```math
 \widehat{p}_{c,N}^{-}
 =
 \frac{1}{R}
@@ -2893,7 +3250,8 @@ $$
 \left\{
 G_{c,N,r}<0
 \right\}.
-$$
+```
+
 
 This measure records how frequently the promised cost exceeds the realized cost.
 
@@ -2905,7 +3263,8 @@ The frequency of negative gaps therefore provides information about the variabil
 
 For cross-city comparisons, the mean gap is also expressed as a percentage of the corresponding reference configuration's final-evaluation cost:
 
-$$
+
+```math
 G_{c,N}^{\%}
 =
 100
@@ -2914,7 +3273,8 @@ G_{c,N}^{\%}
 }{
 C_c^{\mathrm{ref}}
 }.
-$$
+```
+
 
 This normalization allows the magnitude of the mean gap to be compared across cities with different overall cost levels.
 
@@ -2926,14 +3286,16 @@ The realized cost provides an absolute measure of economic performance. To asses
 
 The reference cost is
 
-$$
+
+```math
 C_c^{\mathrm{ref}}
 =
 \widetilde{F}_c
 \left(
 \boldsymbol{y}_c^{\mathrm{ref}}
 \right).
-$$
+```
+
 
 Both the selected configuration and the reference configuration are evaluated on the same final scenarios.
 
@@ -2941,13 +3303,15 @@ Both the selected configuration and the reference configuration are evaluated on
 
 The absolute excess cost of a selected configuration is
 
-$$
+
+```math
 E_{c,N,r}
 =
 C_{c,N,r}
 -
 C_c^{\mathrm{ref}}.
-$$
+```
+
 
 A positive value indicates that the selected configuration has a higher estimated out-of-sample cost than the reference configuration.
 
@@ -2957,7 +3321,8 @@ A negative value indicates that it has a lower estimated cost on the final evalu
 
 The relative excess cost is defined as
 
-$$
+
+```math
 E_{c,N,r}^{\mathrm{rel}}
 =
 100
@@ -2968,20 +3333,23 @@ C_c^{\mathrm{ref}}
 }{
 C_c^{\mathrm{ref}}
 }.
-$$
+```
+
 
 The multiplication by 100 expresses the result in percentage units.
 
 For example, if the reference cost is 6,000 and the selected configuration has a realized cost of 6,060, then
 
-$$
+
+```math
 E_{c,N,r}^{\mathrm{rel}}
 =
 100
 \frac{6060-6000}{6000}
 =
 1\%.
-$$
+```
+
 
 The relative excess cost provides a scale-independent measure of economic performance.
 
@@ -2997,17 +3365,20 @@ The relative excess cost should therefore not be interpreted as a certified opti
 
 The mean relative excess cost is
 
-$$
+
+```math
 \overline{E}_{c,N}^{\mathrm{rel}}
 =
 \frac{1}{R}
 \sum_{r=1}^{R}
 E_{c,N,r}^{\mathrm{rel}}.
-$$
+```
+
 
 Since the reference cost is fixed within a city,
 
-$$
+
+```math
 \overline{E}_{c,N}^{\mathrm{rel}}
 =
 100
@@ -3018,7 +3389,8 @@ C_c^{\mathrm{ref}}
 }{
 C_c^{\mathrm{ref}}
 }.
-$$
+```
+
 
 The mean relative excess cost summarizes the average economic performance of the configurations selected at a particular scenario count.
 
@@ -3030,14 +3402,16 @@ For this reason, additional distributional measures are reported.
 
 The median relative excess cost is
 
-$$
+
+```math
 \operatorname{Med}
 \left(
 E_{c,N,1}^{\mathrm{rel}},
 \ldots,
 E_{c,N,R}^{\mathrm{rel}}
 \right).
-$$
+```
+
 
 The median provides a measure of typical economic performance that is less sensitive to unusually costly configurations than the mean.
 
@@ -3053,7 +3427,8 @@ The empirical 95th percentile of relative excess cost is reported to examine the
 
 Let the ordered relative excess costs be
 
-$$
+
+```math
 e_{(1)}
 \leq
 e_{(2)}
@@ -3061,51 +3436,62 @@ e_{(2)}
 \cdots
 \leq
 e_{(R)}.
-$$
+```
+
 
 The percentile calculation uses linear interpolation between adjacent ordered observations, as implemented by the default pandas quantile procedure.
 
 For a quantile level $q$, define
 
-$$
+
+```math
 h=1+(R-1)q.
-$$
+```
+
 
 Let
 
-$$
+
+```math
 a=\lfloor h\rfloor,
 \qquad
 \gamma=h-a.
-$$
+```
+
 
 For a noninteger value of $h$, the empirical quantile is
 
-$$
+
+```math
 \widehat{Q}(q)
 =
 (1-\gamma)e_{(a)}
 +
 \gamma e_{(a+1)}.
-$$
+```
+
 
 If $h$ is an integer, the corresponding ordered observation is used directly.
 
 For the 95th percentile with 50 observations,
 
-$$
+
+```math
 h=1+49(0.95)=47.55.
-$$
+```
+
 
 Therefore,
 
-$$
+
+```math
 \widehat{Q}(0.95)
 =
 0.45e_{(47)}
 +
 0.55e_{(48)}.
-$$
+```
+
 
 The 95th percentile provides an empirical indication of relatively unfavorable economic outcomes.
 
@@ -3117,12 +3503,14 @@ With only 50 repetitions, the empirical 95th percentile depends on a small numbe
 
 The maximum observed relative excess cost is
 
-$$
+
+```math
 E_{c,N}^{\max}
 =
 \max_{1\leq r\leq R}
 E_{c,N,r}^{\mathrm{rel}}.
-$$
+```
+
 
 This records the largest relative excess cost encountered among the 50 training repetitions.
 
@@ -3140,25 +3528,31 @@ Hypothesis H4 concerns the relationship between the number of training scenarios
 
 For each scenario count, the sample standard deviation of the promised cost is multiplied by the square root of the number of training scenarios:
 
-$$
+
+```math
 B_{c,N}
 =
 s_{P,c,N}\sqrt{N}.
-$$
+```
+
 
 If the standard deviation approximately follows
 
-$$
+
+```math
 s_{P,c,N}
 \approx
 \frac{\kappa_c}{\sqrt{N}},
-$$
+```
+
 
 for some city-dependent constant $\kappa_c$, then
 
-$$
+
+```math
 B_{c,N}\approx\kappa_c.
-$$
+```
+
 
 Approximate stability of $B_{c,N}$ across scenario counts would therefore be consistent with inverse-square-root scaling.
 
@@ -3176,31 +3570,38 @@ Under the corresponding repeated-sampling model, the reference-selection indicat
 
 Consequently, the number of reference selections satisfies
 
-$$
+
+```math
 k_{c,N}
 \sim
 \operatorname{Binomial}(R,p_{c,N}).
-$$
+```
+
 
 The observed proportion is
 
-$$
+
+```math
 \widehat{p}
 =
 \frac{k}{R}.
-$$
+```
+
 
 A 95% Wilson score interval is used to quantify uncertainty in the estimated reference-selection probability.
 
 Let
 
-$$
+
+```math
 z=1.96.
-$$
+```
+
 
 The Wilson interval has centre
 
-$$
+
+```math
 a
 =
 \frac{
@@ -3208,11 +3609,13 @@ a
 }{
 1+\frac{z^2}{R}
 }
-$$
+```
+
 
 and half-width
 
-$$
+
+```math
 b
 =
 \frac{
@@ -3225,13 +3628,16 @@ z
 }{
 1+\frac{z^2}{R}
 }.
-$$
+```
+
 
 The interval is
 
-$$
+
+```math
 [a-b,\ a+b].
-$$
+```
+
 
 In the implementation, the endpoints are restricted to the interval $[0,1]$ to avoid numerical excursions outside the admissible probability range.
 
@@ -3255,15 +3661,19 @@ Percentile bootstrap intervals are therefore used to quantify uncertainty in sel
 
 Consider a set of repetition-level observations
 
-$$
+
+```math
 X_1,X_2,\ldots,X_R.
-$$
+```
+
 
 Let
 
-$$
+
+```math
 T=T(X_1,\ldots,X_R)
-$$
+```
+
 
 denote the statistic of interest, such as the sample mean or median.
 
@@ -3271,44 +3681,54 @@ A bootstrap sample is constructed by drawing $R$ observations with replacement f
 
 For bootstrap repetition $b$, let
 
-$$
+
+```math
 X_1^{*(b)},\ldots,X_R^{*(b)}
-$$
+```
+
 
 denote the resampled observations.
 
 The corresponding bootstrap statistic is
 
-$$
+
+```math
 T^{*(b)}
 =
 T\left(
 X_1^{*(b)},\ldots,X_R^{*(b)}
 \right).
-$$
+```
+
 
 The procedure is repeated
 
-$$
+
+```math
 B=10000
-$$
+```
+
 
 times.
 
 The resulting bootstrap statistics are
 
-$$
+
+```math
 T^{*(1)},\ldots,T^{*(B)}.
-$$
+```
+
 
 The percentile 95% confidence interval is obtained from their empirical 2.5th and 97.5th percentiles:
 
-$$
+
+```math
 \left[
 \widehat{Q}_{0.025}(T^*),
 \widehat{Q}_{0.975}(T^*)
 \right].
-$$
+```
+
 
 The bootstrap procedure is applied separately to each investigated city-size combination.
 
@@ -3383,7 +3803,8 @@ Let $\boldsymbol{y}^{A}$ and $\boldsymbol{y}^{B}$ denote two fixed facility conf
 
 Their total costs under final evaluation scenario $s$ are
 
-$$
+
+```math
 C_s^{A}
 =
 \sum_{i\in I}f_i y_i^{A}
@@ -3392,11 +3813,13 @@ Q\left(
 \boldsymbol{y}^{A},
 \widetilde{\boldsymbol{d}}^{(s)}
 \right)
-$$
+```
+
 
 and
 
-$$
+
+```math
 C_s^{B}
 =
 \sum_{i\in I}f_i y_i^{B}
@@ -3405,37 +3828,44 @@ Q\left(
 \boldsymbol{y}^{B},
 \widetilde{\boldsymbol{d}}^{(s)}
 \right).
-$$
+```
+
 
 Both configurations are evaluated under the same demand realization.
 
 The paired cost difference is defined as
 
-$$
+
+```math
 d_s=C_s^{B}-C_s^{A},
 \qquad s=1,\ldots,M.
-$$
+```
+
 
 When configuration $A$ is the reference configuration, a positive difference indicates that configuration $B$ is more expensive.
 
 The mean paired cost difference is
 
-$$
+
+```math
 \overline{d}
 =
 \frac{1}{M}
 \sum_{s=1}^{M}d_s.
-$$
+```
+
 
 By linearity,
 
-$$
+
+```math
 \overline{d}
 =
 \widetilde{F}(\boldsymbol{y}^{B})
 -
 \widetilde{F}(\boldsymbol{y}^{A}).
-$$
+```
+
 
 The paired mean difference is therefore equal to the difference between the two configurations' final-evaluation costs.
 
@@ -3443,7 +3873,8 @@ The paired mean difference is therefore equal to the difference between the two 
 
 The sample standard deviation of the scenario-level differences is
 
-$$
+
+```math
 s_d
 =
 \sqrt{
@@ -3451,27 +3882,33 @@ s_d
 \sum_{s=1}^{M}
 (d_s-\overline{d})^2
 }.
-$$
+```
+
 
 The paired standard error is
 
-$$
+
+```math
 \operatorname{SE}(\overline{d})
 =
 \frac{s_d}{\sqrt{M}}.
-$$
+```
+
 
 For the final evaluation sample,
 
-$$
+
+```math
 M=10000.
-$$
+```
+
 
 The paired calculation accounts for the dependence between the costs of the two configurations under common demand scenarios.
 
 In particular,
 
-$$
+
+```math
 \operatorname{Var}(C_s^{B}-C_s^{A})
 =
 \operatorname{Var}(C_s^{B})
@@ -3479,7 +3916,8 @@ $$
 \operatorname{Var}(C_s^{A})
 -
 2\operatorname{Cov}(C_s^{A},C_s^{B}).
-$$
+```
+
 
 When the costs of the two configurations respond similarly to demand fluctuations, their covariance is positive and pairing can substantially reduce the variance of the estimated cost difference.
 
@@ -3489,7 +3927,8 @@ This is particularly useful when comparing configurations whose expected costs a
 
 An approximate normal 95% confidence interval for the mean cost difference is calculated as
 
-$$
+
+```math
 \left[
 \overline{d}
 -
@@ -3499,7 +3938,8 @@ $$
 +
 1.96\frac{s_d}{\sqrt{M}}
 \right].
-$$
+```
+
 
 The use of a large evaluation sample and the finite variance of the scenario-level cost differences provide the basis for this normal approximation.
 
@@ -3539,29 +3979,37 @@ An additional exploratory analysis is therefore conducted using differences betw
 
 Consider two adjacent investigated scenario counts,
 
-$$
+
+```math
 N_1<N_2.
-$$
+```
+
 
 Let their observed reference-selection proportions be
 
-$$
+
+```math
 \widehat{p}_1=\frac{k_1}{R_1}
-$$
+```
+
 
 and
 
-$$
+
+```math
 \widehat{p}_2=\frac{k_2}{R_2}.
-$$
+```
+
 
 The estimated change in reference-selection probability is
 
-$$
+
+```math
 \widehat{\Delta}
 =
 \widehat{p}_2-\widehat{p}_1.
-$$
+```
+
 
 A positive value indicates that the reference configuration is selected more frequently at the larger scenario count.
 
@@ -3569,11 +4017,13 @@ A negative value indicates a reduction in observed reference-selection frequency
 
 The difference can also be expressed in percentage points:
 
-$$
+
+```math
 \widehat{\Delta}_{\mathrm{pp}}
 =
 100(\widehat{p}_2-\widehat{p}_1).
-$$
+```
+
 
 For example, an increase from 0.30 to 0.50 corresponds to an increase of 20 percentage points.
 
@@ -3587,21 +4037,26 @@ Newcombe's method 10 is used to construct approximate confidence intervals for t
 
 Let
 
-$$
+
+```math
 [L_1,U_1]
-$$
+```
+
 
 and
 
-$$
+
+```math
 [L_2,U_2]
-$$
+```
+
 
 denote the Wilson intervals for the two proportions at the required individual confidence level.
 
 The lower endpoint of the Newcombe interval is
 
-$$
+
+```math
 L_{\Delta}
 =
 \widehat{\Delta}
@@ -3611,11 +4066,13 @@ L_{\Delta}
 +
 (U_1-\widehat{p}_1)^2
 }.
-$$
+```
+
 
 The upper endpoint is
 
-$$
+
+```math
 U_{\Delta}
 =
 \widehat{\Delta}
@@ -3625,13 +4082,16 @@ U_{\Delta}
 +
 (\widehat{p}_1-L_1)^2
 }.
-$$
+```
+
 
 The resulting interval is
 
-$$
+
+```math
 [L_{\Delta},U_{\Delta}].
-$$
+```
+
 
 This procedure directly estimates uncertainty in the difference between the two reference-selection probabilities.
 
@@ -3645,36 +4105,44 @@ To account for multiplicity, a Bonferroni adjustment is applied separately to th
 
 Let
 
-$$
+
+```math
 \alpha=0.05
-$$
+```
+
 
 denote the nominal family-level error rate, and let $K_c$ denote the number of adjacent comparisons in city $c$.
 
 The individual significance level is
 
-$$
+
+```math
 \alpha_c^{\mathrm{ind}}
 =
 \frac{\alpha}{K_c}.
-$$
+```
+
 
 The corresponding individual confidence level is
 
-$$
+
+```math
 1-\frac{\alpha}{K_c}.
-$$
+```
+
 
 The normal critical value used in the Wilson calculations is
 
-$$
+
+```math
 z_c
 =
 \Phi^{-1}
 \left(
 1-\frac{\alpha}{2K_c}
 \right),
-$$
+```
+
 
 where $\Phi^{-1}$ is the inverse standard normal distribution function.
 
@@ -3700,9 +4168,11 @@ A separate Cochran-Armitage trend test is used to assess whether reference-selec
 
 For a fixed city, let
 
-$$
+
+```math
 N_1<N_2<\cdots<N_L
-$$
+```
+
 
 denote the investigated scenario counts.
 
@@ -3710,15 +4180,18 @@ Let $k_{\ell}$ denote the number of reference selections and $R_{\ell}$ the numb
 
 The observed proportion is
 
-$$
+
+```math
 \widehat{p}_{\ell}
 =
 \frac{k_{\ell}}{R_{\ell}}.
-$$
+```
+
 
 The pooled reference-selection proportion is
 
-$$
+
+```math
 \overline{p}
 =
 \frac{
@@ -3726,13 +4199,16 @@ $$
 }{
 \sum_{\ell=1}^{L}R_{\ell}
 }.
-$$
+```
+
 
 The test assigns the score
 
-$$
+
+```math
 w_{\ell}=\log(N_{\ell})
-$$
+```
+
 
 to each scenario count.
 
@@ -3742,7 +4218,8 @@ This choice gives a meaningful representation of changes in scenario sample size
 
 The repetition-weighted mean score is
 
-$$
+
+```math
 \overline{w}
 =
 \frac{
@@ -3750,11 +4227,13 @@ $$
 }{
 \sum_{\ell=1}^{L}R_{\ell}
 }.
-$$
+```
+
 
 The standardized trend statistic is
 
-$$
+
+```math
 Z
 =
 \frac{
@@ -3768,7 +4247,8 @@ w_{\ell}
 R_{\ell}(w_{\ell}-\overline{w})^2
 }
 }.
-$$
+```
+
 
 Under the null hypothesis of equal reference-selection probabilities across scenario counts, the statistic is approximately standard normal, subject to the usual large-sample conditions.
 
@@ -3776,11 +4256,13 @@ The directional alternative is an increasing association between scenario sample
 
 The corresponding one-sided p-value is
 
-$$
+
+```math
 p_{\mathrm{trend}}
 =
 1-\Phi(Z),
-$$
+```
+
 
 where $\Phi$ denotes the standard normal cumulative distribution function.
 
@@ -3804,27 +4286,33 @@ This comparison was motivated by the observed increase in the mean gap between t
 
 Let
 
-$$
+
+```math
 G_{100,1},\ldots,G_{100,50}
-$$
+```
+
 
 and
 
-$$
+
+```math
 G_{200,1},\ldots,G_{200,50}
-$$
+```
+
 
 denote the corresponding repetition-level gaps.
 
 The observed difference is
 
-$$
+
+```math
 \widehat{\Delta}_G
 =
 \overline{G}_{200}
 -
 \overline{G}_{100}.
-$$
+```
+
 
 Because the training samples at the two scenario counts are generated separately, the two groups are resampled independently.
 
@@ -3832,13 +4320,15 @@ For each bootstrap repetition, 50 observations are drawn with replacement from e
 
 The bootstrap difference is
 
-$$
+
+```math
 \Delta_G^{*(b)}
 =
 \overline{G}_{200}^{*(b)}
 -
 \overline{G}_{100}^{*(b)}.
-$$
+```
+
 
 The procedure uses 10,000 bootstrap repetitions and a fixed base random seed of 11.
 
@@ -3846,7 +4336,8 @@ A percentile 95% interval is obtained from the empirical 2.5th and 97.5th percen
 
 The proportion of bootstrap differences that are nonpositive is also recorded:
 
-$$
+
+```math
 \widehat{q}
 =
 \frac{1}{B}
@@ -3855,7 +4346,8 @@ $$
 \left\{
 \Delta_G^{*(b)}\leq0
 \right\}.
-$$
+```
+
 
 This quantity describes the proportion of bootstrap resamples in which the estimated mean gap at $N=200$ does not exceed that at $N=100$.
 
@@ -4193,14 +4685,16 @@ It then increases to approximately 29.86 cost units at $N=200$.
 
 The observed increase is
 
-$$
+
+```math
 \widehat{\Delta}_G
 =
 \overline{G}_{200}
 -
 \overline{G}_{100}
 \approx21.76.
-$$
+```
+
 
 This increase is examined using the exploratory independent-group bootstrap procedure described in Section 7.12.
 
@@ -4226,17 +4720,20 @@ Between $N=100$ and $N=200$, the mean promised cost decreases by approximately 3
 
 Since
 
-$$
+
+```math
 \overline{G}_{N}
 =
 \overline{C}_{N}
 -
 \overline{P}_{N},
-$$
+```
+
 
 the change in the mean gap satisfies
 
-$$
+
+```math
 \begin{aligned}
 \overline{G}_{200}-\overline{G}_{100}
 &=
@@ -4247,7 +4744,8 @@ $$
 -13.52-(-35.29)\\
 &\approx21.77.
 \end{aligned}
-$$
+```
+
 
 The small difference between this calculation and the reported value of 21.76 results from rounding.
 
@@ -4405,15 +4903,19 @@ The paired cost comparisons reveal that these structural differences have substa
 
 The most frequently selected non-reference configuration in city 2024 opens facilities
 
-$$
+
+```math
 \{0,3,5,10,11\}.
-$$
+```
+
 
 The reference configuration opens facilities
 
-$$
+
+```math
 \{0,2,3,10,11\}.
-$$
+```
+
 
 The two configurations differ in two binary opening decisions.
 
@@ -4433,15 +4935,19 @@ The result indicates that a change in facility selection need not produce a subs
 
 The most frequently selected non-reference configuration in city 2025 opens facilities
 
-$$
+
+```math
 \{0,1,3,9,10\}.
-$$
+```
+
 
 The reference configuration opens facilities
 
-$$
+
+```math
 \{1,3,7,9,10\}.
-$$
+```
+
 
 The configurations share four open facilities and differ through the replacement of facility 7 with facility 0.
 
@@ -4462,11 +4968,13 @@ The estimated cost difference is extremely small relative to the reference confi
 
 Expressing the endpoints of the paired interval relative to this observed reference cost gives approximately
 
-$$
+
+```math
 -0.0295\%
 \quad\text{to}\quad
 0.0381\%.
-$$
+```
+
 
 These percentages are a rescaling of the paired cost-difference interval using the observed reference cost as the denominator.
 
@@ -4492,15 +5000,19 @@ The importance of structural instability therefore depends partly on the practic
 
 The most frequently selected non-reference configuration in city 2026 opens facilities
 
-$$
+
+```math
 \{0,4,6,8\}.
-$$
+```
+
 
 The reference configuration opens facilities
 
-$$
+
+```math
 \{0,3,4,6,8\}.
-$$
+```
+
 
 The alternative configuration differs from the reference configuration only through the omission of facility 3.
 
@@ -4679,7 +5191,8 @@ These analyses were introduced after the main experimental results had been exam
 
 For a fixed city and scenario sample size $N$, let
 
-$$
+
+```math
 I_{N,r}
 =
 \begin{cases}
@@ -4687,13 +5200,15 @@ I_{N,r}
 =\boldsymbol{y}^{\mathrm{ref}},\\
 0, & \text{otherwise},
 \end{cases}
-$$
+```
+
 
 where $\widehat{\boldsymbol{y}}_{N,r}$ denotes the facility configuration obtained from training repetition $r$, and $\boldsymbol{y}^{\mathrm{ref}}$ denotes the corresponding reference configuration.
 
 The reference-selection probability is defined as
 
-$$
+
+```math
 p_N
 =
 \mathbb{P}
@@ -4702,7 +5217,8 @@ p_N
 =
 \boldsymbol{y}^{\mathrm{ref}}
 \right).
-$$
+```
+
 
 This probability describes the likelihood that an independently generated training sample of size $N$ produces the reference configuration under the specified optimization procedure.
 
@@ -4710,21 +5226,27 @@ It is conditional on the fixed city instance, the selected reference configurati
 
 Let $R=50$ denote the number of training repetitions. The number of repetitions selecting the reference configuration is
 
-$$
+
+```math
 K_N=\sum_{r=1}^{R}I_{N,r}.
-$$
+```
+
 
 Under the independent sampling design, the count is modeled as
 
-$$
+
+```math
 K_N\sim\operatorname{Binomial}(R,p_N).
-$$
+```
+
 
 The observed reference-selection proportion is therefore
 
-$$
+
+```math
 \widehat{p}_N=\frac{K_N}{R}.
-$$
+```
+
 
 The observed reference-selection counts are presented below.
 
@@ -4746,51 +5268,61 @@ Consider two adjacent investigated scenario counts, $N_a$ and $N_b$, where $N_b>
 
 The difference in their underlying reference-selection probabilities is
 
-$$
+
+```math
 \Delta_{a,b}=p_{N_b}-p_{N_a}.
-$$
+```
+
 
 Its empirical estimate is
 
-$$
+
+```math
 \widehat{\Delta}_{a,b}
 =
 \widehat{p}_{N_b}
 -
 \widehat{p}_{N_a}.
-$$
+```
+
 
 A positive difference indicates an observed improvement in reference-selection frequency at the larger scenario count.
 
 For example, in city 2024, the observed reference-selection proportions at $N=100$ and $N=200$ are
 
-$$
+
+```math
 \widehat{p}_{100}
 =
 \frac{28}{50}
 =
 0.56
-$$
+```
+
 
 and
 
-$$
+
+```math
 \widehat{p}_{200}
 =
 \frac{40}{50}
 =
 0.80.
-$$
+```
+
 
 The estimated difference is therefore
 
-$$
+
+```math
 \widehat{\Delta}_{100,200}
 =
 0.80-0.56
 =
 0.24.
-$$
+```
+
 
 This corresponds to an increase of 24 percentage points.
 
@@ -4808,21 +5340,26 @@ The score-based construction is particularly relevant here because each group co
 
 Let
 
-$$
+
+```math
 [L_a,U_a]
-$$
+```
+
 
 and
 
-$$
+
+```math
 [L_b,U_b]
-$$
+```
+
 
 denote the Wilson score intervals for $\widehat{p}_{N_a}$ and $\widehat{p}_{N_b}$, respectively, constructed at the required individual confidence level.
 
 The Newcombe lower confidence limit is
 
-$$
+
+```math
 L_{\Delta}
 =
 \widehat{\Delta}_{a,b}
@@ -4832,11 +5369,13 @@ L_{\Delta}
 +
 (U_a-\widehat{p}_{N_a})^2
 }.
-$$
+```
+
 
 The corresponding upper confidence limit is
 
-$$
+
+```math
 U_{\Delta}
 =
 \widehat{\Delta}_{a,b}
@@ -4846,13 +5385,16 @@ U_{\Delta}
 +
 (\widehat{p}_{N_a}-L_a)^2
 }.
-$$
+```
+
 
 The resulting confidence interval is
 
-$$
+
+```math
 [L_{\Delta},U_{\Delta}].
-$$
+```
+
 
 An interval lying entirely above zero provides evidence of an increase in the underlying reference-selection probability at the corresponding nominal confidence level.
 
@@ -4866,21 +5408,27 @@ A Bonferroni adjustment is therefore applied separately within each city.
 
 Let $m_c$ denote the number of adjacent comparisons for city $c$. For a nominal family-wise significance level of
 
-$$
+
+```math
 \alpha=0.05,
-$$
+```
+
 
 the significance level assigned to each individual comparison is
 
-$$
+
+```math
 \alpha_c=\frac{\alpha}{m_c}.
-$$
+```
+
 
 The corresponding individual confidence level is
 
-$$
+
+```math
 1-\frac{\alpha}{m_c}.
-$$
+```
+
 
 The adjustment produces the following confidence levels.
 
@@ -4892,14 +5440,16 @@ The adjustment produces the following confidence levels.
 
 The normal critical value used in the Wilson interval construction is therefore
 
-$$
+
+```math
 z_c
 =
 \Phi^{-1}
 \left(
 1-\frac{\alpha}{2m_c}
 \right),
-$$
+```
+
 
 where $\Phi^{-1}$ denotes the inverse cumulative distribution function of the standard normal distribution.
 
@@ -4942,17 +5492,21 @@ Nevertheless, their adjusted confidence intervals differ.
 
 For the comparison between 50 and 100 scenarios, the adjusted interval is approximately
 
-$$
+
+```math
 [-0.7,\ 45.0]
-$$
+```
+
 
 percentage points.
 
 For the comparison between 100 and 200 scenarios, the corresponding interval is approximately
 
-$$
+
+```math
 [0.7,\ 44.1]
-$$
+```
+
 
 percentage points.
 
@@ -4972,9 +5526,11 @@ Both adjacent comparisons produce an estimated increase of 16 percentage points.
 
 Their adjusted confidence intervals are approximately
 
-$$
+
+```math
 [-5.9,\ 35.9]
-$$
+```
+
 
 percentage points.
 
@@ -4996,17 +5552,21 @@ Increasing the scenario count from 10 to 50 raises the reference-selection propo
 
 The estimated difference is
 
-$$
+
+```math
 \widehat{\Delta}_{10,50}=0.62,
-$$
+```
+
 
 corresponding to an increase of 62 percentage points.
 
 The adjusted confidence interval is approximately
 
-$$
+
+```math
 [41.1,\ 75.2]
-$$
+```
+
 
 percentage points.
 
@@ -5038,21 +5598,27 @@ The test is appropriate for the present setting because the outcome of each repe
 
 For a fixed city, let
 
-$$
+
+```math
 N_1<N_2<\cdots<N_q
-$$
+```
+
 
 denote the investigated scenario counts, with corresponding reference-selection probabilities
 
-$$
+
+```math
 p_1,p_2,\ldots,p_q.
-$$
+```
+
 
 The null hypothesis is
 
-$$
+
+```math
 H_0:p_1=p_2=\cdots=p_q.
-$$
+```
+
 
 The directional alternative concerns a positive association between the reference-selection probabilities and the assigned scenario-count scores.
 
@@ -5066,10 +5632,12 @@ The Cochran–Armitage test assigns a numerical score to each ordered group.
 
 The scores used in this investigation are
 
-$$
+
+```math
 w_i=\log(N_i),
 \qquad i=1,\ldots,q.
-$$
+```
+
 
 The logarithmic transformation represents changes in scenario sample size on a multiplicative rather than an absolute scale.
 
@@ -5087,33 +5655,40 @@ Let $k_i$ denote the observed number of reference selections at scenario count $
 
 In the present investigation,
 
-$$
+
+```math
 n_i=50
-$$
+```
+
 
 for every investigated scenario count.
 
 Under the null hypothesis of a common reference-selection probability, the pooled proportion is estimated by
 
-$$
+
+```math
 \overline{p}
 =
 \frac{\sum_{i=1}^{q}k_i}
 {\sum_{i=1}^{q}n_i}.
-$$
+```
+
 
 The weighted mean of the scenario-count scores is
 
-$$
+
+```math
 \overline{w}
 =
 \frac{\sum_{i=1}^{q}n_iw_i}
 {\sum_{i=1}^{q}n_i}.
-$$
+```
+
 
 The Cochran–Armitage trend statistic is
 
-$$
+
+```math
 Z
 =
 \frac{
@@ -5128,7 +5703,8 @@ w_i(k_i-n_i\overline{p})
 n_i(w_i-\overline{w})^2
 }
 }.
-$$
+```
+
 
 Under the null hypothesis and the usual large-sample approximation, the statistic follows approximately a standard normal distribution.
 
@@ -5136,11 +5712,13 @@ A positive value of $Z$ indicates that larger scenario-count scores are associat
 
 The one-sided p-value is calculated as
 
-$$
+
+```math
 p_{\mathrm{trend}}
 =
 1-\Phi(Z),
-$$
+```
+
 
 where $\Phi$ denotes the cumulative distribution function of the standard normal distribution.
 
@@ -5349,98 +5927,117 @@ The hypothesis is motivated by the statistical properties of sample average appr
 
 Let
 
-$$
+
+```math
 v^*
 =
 \min_{\boldsymbol{y}\in\mathcal{Y}}
 F(\boldsymbol{y})
-$$
+```
+
 
 denote the optimal objective value of the original stochastic optimization problem.
 
 For a training sample containing $N$ scenarios, let
 
-$$
+
+```math
 \widehat{v}_N
 =
 \min_{\boldsymbol{y}\in\mathcal{Y}}
 \widehat{F}_N(\boldsymbol{y})
-$$
+```
+
 
 denote the optimal value of the corresponding SAA problem.
 
 For any fixed feasible configuration $\boldsymbol{y}$,
 
-$$
+
+```math
 \widehat{v}_N
 \leq
 \widehat{F}_N(\boldsymbol{y}).
-$$
+```
+
 
 Taking expectations with respect to the training sample gives
 
-$$
+
+```math
 \mathbb{E}[\widehat{v}_N]
 \leq
 \mathbb{E}
 \left[
 \widehat{F}_N(\boldsymbol{y})
 \right].
-$$
+```
+
 
 Since the sample average objective is an unbiased estimator of the true objective for a fixed configuration,
 
-$$
+
+```math
 \mathbb{E}
 \left[
 \widehat{F}_N(\boldsymbol{y})
 \right]
 =
 F(\boldsymbol{y}).
-$$
+```
+
 
 Therefore,
 
-$$
+
+```math
 \mathbb{E}[\widehat{v}_N]
 \leq
 F(\boldsymbol{y})
-$$
+```
+
 
 for every feasible configuration.
 
 Taking the minimum over the feasible set yields
 
-$$
+
+```math
 \mathbb{E}[\widehat{v}_N]
 \leq
 v^*.
-$$
+```
+
 
 On the other hand, the configuration selected by the SAA problem, denoted by $\widehat{\boldsymbol{y}}_N$, is feasible for the original stochastic optimization problem.
 
 Consequently,
 
-$$
+
+```math
 F(\widehat{\boldsymbol{y}}_N)
 \geq
 v^*.
-$$
+```
+
 
 Taking expectations gives
 
-$$
+
+```math
 \mathbb{E}
 \left[
 F(\widehat{\boldsymbol{y}}_N)
 \right]
 \geq
 v^*.
-$$
+```
+
 
 Combining the two inequalities,
 
-$$
+
+```math
 \mathbb{E}[\widehat{v}_N]
 \leq
 v^*
@@ -5449,11 +6046,13 @@ v^*
 \left[
 F(\widehat{\boldsymbol{y}}_N)
 \right].
-$$
+```
+
 
 It follows that
 
-$$
+
+```math
 \mathbb{E}
 \left[
 F(\widehat{\boldsymbol{y}}_N)
@@ -5461,7 +6060,8 @@ F(\widehat{\boldsymbol{y}}_N)
 \widehat{v}_N
 \right]
 \geq 0.
-$$
+```
+
 
 This establishes the theoretical basis for expecting a non-negative average optimism gap when the sampled optimization problems are solved exactly.
 
@@ -5525,15 +6125,19 @@ To examine the increase observed in city 2024, an additional exploratory bootstr
 
 The estimated difference in mean gaps is
 
-$$
+
+```math
 29.86-8.10=21.76.
-$$
+```
+
 
 The corresponding bootstrap 95% confidence interval is
 
-$$
+
+```math
 [-31.11,\ 74.15].
-$$
+```
+
 
 Since this interval contains zero, the available repetitions do not establish that the underlying mean optimism gap is larger at $N=200$ than at $N=100$, conditional on the fixed final evaluation sample.
 
@@ -5599,15 +6203,19 @@ The most important qualification arises in city 2026 at $N=10$.
 
 For this setting, the observed median relative excess cost is approximately
 
-$$
+
+```math
 1.48\%.
-$$
+```
+
 
 Its bootstrap 95% confidence interval is approximately
 
-$$
+
+```math
 [0.72\%,\ 4.10\%].
-$$
+```
+
 
 Although the empirical median is below 2%, the upper confidence limit exceeds the pre-specified threshold.
 
@@ -5657,7 +6265,8 @@ The empirical upper quantiles and maxima are themselves estimated from only 50 r
 
 For a fixed facility configuration $\boldsymbol{y}$, the sample average approximation of the expected total cost is
 
-$$
+
+```math
 \widehat{F}_N(\boldsymbol{y})
 =
 \sum_{i\in I}f_i y_i
@@ -5665,26 +6274,30 @@ $$
 \frac{1}{N}
 \sum_{s=1}^{N}
 Q(\boldsymbol{y},\boldsymbol{D}^{(s)}).
-$$
+```
+
 
 Suppose the demand scenarios are independently generated and the recourse cost has finite variance.
 
 Define
 
-$$
+
+```math
 \sigma_Q^2(\boldsymbol{y})
 =
 \operatorname{Var}
 \left[
 Q(\boldsymbol{y},\boldsymbol{D})
 \right].
-$$
+```
+
 
 Since the facility-opening cost is deterministic for a fixed configuration, it does not contribute to the sampling variance.
 
 Therefore,
 
-$$
+
+```math
 \operatorname{Var}
 \left[
 \widehat{F}_N(\boldsymbol{y})
@@ -5696,11 +6309,13 @@ $$
 \sum_{s=1}^{N}
 Q(\boldsymbol{y},\boldsymbol{D}^{(s)})
 \right].
-$$
+```
+
 
 Independence between the demand scenarios gives
 
-$$
+
+```math
 \operatorname{Var}
 \left[
 \widehat{F}_N(\boldsymbol{y})
@@ -5712,52 +6327,61 @@ $$
 \left[
 Q(\boldsymbol{y},\boldsymbol{D}^{(s)})
 \right].
-$$
+```
+
 
 Since the scenarios follow the same demand distribution,
 
-$$
+
+```math
 \operatorname{Var}
 \left[
 \widehat{F}_N(\boldsymbol{y})
 \right]
 =
 \frac{\sigma_Q^2(\boldsymbol{y})}{N}.
-$$
+```
+
 
 Taking the square root yields
 
-$$
+
+```math
 \operatorname{SD}
 \left[
 \widehat{F}_N(\boldsymbol{y})
 \right]
 =
 \frac{\sigma_Q(\boldsymbol{y})}{\sqrt{N}}.
-$$
+```
+
 
 Thus, for a fixed facility configuration, the standard deviation of the sample average objective decreases exactly at the inverse square-root rate under the stated assumptions.
 
 The finite-variance assumption is satisfied in the present model because the lognormal demand variables have finite second moments and the recourse cost is bounded above by the total unmet-demand penalty:
 
-$$
+
+```math
 0
 \leq
 Q(\boldsymbol{y},\boldsymbol{D})
 \leq
 \pi\sum_{j\in J}D_j.
-$$
+```
+
 
 However, the quantity examined in the computational experiments is not the sample average objective of a fixed configuration.
 
 It is the optimal training objective,
 
-$$
+
+```math
 \widehat{v}_N
 =
 \min_{\boldsymbol{y}\in\mathcal{Y}}
 \widehat{F}_N(\boldsymbol{y}),
-$$
+```
+
 
 where the minimizing configuration may change between training samples.
 
@@ -5773,19 +6397,22 @@ For each city and scenario count, the sample standard deviation of the promised 
 
 Let
 
-$$
+
+```math
 \overline{v}_N
 =
 \frac{1}{R}
 \sum_{r=1}^{R}
 \widehat{v}_{N,r}
-$$
+```
+
 
 denote the mean promised cost.
 
 The corresponding sample standard deviation is
 
-$$
+
+```math
 s_N
 =
 \sqrt{
@@ -5797,7 +6424,8 @@ s_N
 \overline{v}_N
 \right)^2
 },
-$$
+```
+
 
 where $R=50$.
 
@@ -5825,24 +6453,30 @@ These results support the qualitative expectation that larger training samples p
 
 To examine whether the observed reduction is approximately consistent with inverse square-root scaling, the following diagnostic quantity is calculated:
 
-$$
+
+```math
 A_N=s_N\sqrt{N}.
-$$
+```
+
 
 If the standard deviation of the promised cost follows a relationship of the form
 
-$$
+
+```math
 s_N\approx\frac{C}{\sqrt{N}},
-$$
+```
+
 
 for some city-specific constant $C$, then
 
-$$
+
+```math
 A_N
 =
 s_N\sqrt{N}
 \approx C.
-$$
+```
+
 
 The scaled standard deviation should therefore remain approximately constant as the scenario count increases.
 
@@ -5931,19 +6565,23 @@ At $N=100$, the reference configuration is selected in 33 of the 50 training rep
 
 The two configurations are
 
-$$
+
+```math
 \mathcal{S}^{\mathrm{ref}}
 =
 \{1,3,7,9,10\}
-$$
+```
+
 
 and
 
-$$
+
+```math
 \mathcal{S}^{\mathrm{alt}}
 =
 \{0,1,3,9,10\}.
-$$
+```
+
 
 The configurations differ through the replacement of facility 7 with facility 0. Their Hamming distance is therefore two, since one facility is closed and another is opened relative to the reference configuration.
 
@@ -5951,22 +6589,28 @@ Despite this structural difference, the estimated difference in expected total c
 
 The relative difference is
 
-$$
+
+```math
 \frac{0.25}{5781.94}\times 100
 \approx 0.0043\%.
-$$
+```
+
 
 The paired 95% confidence interval for the absolute cost difference is approximately
 
-$$
+
+```math
 [-1.70,\ 2.20].
-$$
+```
+
 
 Expressed relative to the estimated reference cost, this corresponds approximately to
 
-$$
+
+```math
 [-0.0295\%,\ 0.0381\%].
-$$
+```
+
 
 The estimated difference is therefore small relative to the total cost of either configuration.
 
@@ -6006,63 +6650,77 @@ Consider two feasible configurations, $\boldsymbol{y}^{a}$ and $\boldsymbol{y}^{
 
 Their true expected cost difference is
 
-$$
+
+```math
 \Delta_{a,b}
 =
 F(\boldsymbol{y}^{b})
 -
 F(\boldsymbol{y}^{a}).
-$$
+```
+
 
 For a training sample containing $N$ scenarios, the corresponding estimated difference is
 
-$$
+
+```math
 \widehat{\Delta}_{a,b,N}
 =
 \widehat{F}_N(\boldsymbol{y}^{b})
 -
 \widehat{F}_N(\boldsymbol{y}^{a}).
-$$
+```
+
 
 Define the sampling error in the estimated cost difference as
 
-$$
+
+```math
 \varepsilon_{a,b,N}
 =
 \widehat{\Delta}_{a,b,N}
 -
 \Delta_{a,b}.
-$$
+```
+
 
 It follows that
 
-$$
+
+```math
 \widehat{\Delta}_{a,b,N}
 =
 \Delta_{a,b}
 +
 \varepsilon_{a,b,N}.
-$$
+```
+
 
 Suppose configuration $\boldsymbol{y}^{a}$ has a lower true expected cost than configuration $\boldsymbol{y}^{b}$, so that
 
-$$
+
+```math
 \Delta_{a,b}>0.
-$$
+```
+
 
 The sampled objective will nevertheless rank configuration $\boldsymbol{y}^{b}$ ahead of configuration $\boldsymbol{y}^{a}$ whenever
 
-$$
+
+```math
 \widehat{\Delta}_{a,b,N}<0.
-$$
+```
+
 
 Equivalently,
 
-$$
+
+```math
 \varepsilon_{a,b,N}
 <
 -\Delta_{a,b}.
-$$
+```
+
 
 A reversal in the relative ordering of the two configurations can therefore occur when the sampling error is sufficiently large relative to their true expected cost difference.
 
@@ -6076,17 +6734,20 @@ The relationship can also be examined through the variance of the sampled cost d
 
 Define the scenario-dependent recourse cost difference as
 
-$$
+
+```math
 Z_{a,b}(\boldsymbol{D})
 =
 Q(\boldsymbol{y}^{b},\boldsymbol{D})
 -
 Q(\boldsymbol{y}^{a},\boldsymbol{D}).
-$$
+```
+
 
 The sampled cost difference can then be written as
 
-$$
+
+```math
 \widehat{\Delta}_{a,b,N}
 =
 \sum_{i\in I}
@@ -6095,13 +6756,15 @@ f_i(y_i^{b}-y_i^{a})
 \frac{1}{N}
 \sum_{s=1}^{N}
 Z_{a,b}(\boldsymbol{D}^{(s)}).
-$$
+```
+
 
 Since the opening-cost difference is deterministic, the sampling variance is determined by the recourse cost differences.
 
 Under independent and identically distributed demand scenarios,
 
-$$
+
+```math
 \operatorname{Var}
 \left[
 \widehat{\Delta}_{a,b,N}
@@ -6113,35 +6776,42 @@ $$
 Z_{a,b}(\boldsymbol{D})
 \right]
 }{N}.
-$$
+```
+
 
 Let
 
-$$
+
+```math
 \sigma_{a,b}^{2}
 =
 \operatorname{Var}
 \left[
 Z_{a,b}(\boldsymbol{D})
 \right].
-$$
+```
+
 
 The standard deviation of the estimated cost difference is therefore
 
-$$
+
+```math
 \operatorname{SD}
 \left[
 \widehat{\Delta}_{a,b,N}
 \right]
 =
 \frac{\sigma_{a,b}}{\sqrt{N}}.
-$$
+```
+
 
 For $\sigma_{a,b}>0$, the ratio
 
-$$
+
+```math
 \frac{\Delta_{a,b}\sqrt{N}}{\sigma_{a,b}}
-$$
+```
+
 
 describes the magnitude of the true expected cost difference relative to its sampling standard deviation.
 
@@ -6185,10 +6855,12 @@ For city 2024 at $N=10$, the standard deviation of the promised costs is approxi
 
 The ratio is approximately
 
-$$
+
+```math
 \frac{409.4}{92.7}
 \approx 4.42.
-$$
+```
+
 
 The optimal training objective therefore exhibits substantially greater variability across repetitions than the estimated out-of-sample costs of the selected configurations.
 
@@ -6216,7 +6888,8 @@ The mean-demand benchmark replaces the uncertain demand vector with its expected
 
 Its objective can be expressed as
 
-$$
+
+```math
 F_{\mathrm{MD}}(\boldsymbol{y})
 =
 \sum_{i\in I}f_i y_i
@@ -6226,11 +6899,13 @@ Q
 \boldsymbol{y},
 \mathbb{E}[\boldsymbol{D}]
 \right).
-$$
+```
+
 
 By contrast, the stochastic optimization problem minimizes
 
-$$
+
+```math
 F(\boldsymbol{y})
 =
 \sum_{i\in I}f_i y_i
@@ -6239,11 +6914,13 @@ F(\boldsymbol{y})
 \left[
 Q(\boldsymbol{y},\boldsymbol{D})
 \right].
-$$
+```
+
 
 The distinction between the two formulations is important because, in general,
 
-$$
+
+```math
 Q
 \left(
 \boldsymbol{y},
@@ -6254,7 +6931,8 @@ Q
 \left[
 Q(\boldsymbol{y},\boldsymbol{D})
 \right].
-$$
+```
+
 
 For the present model, a stronger relationship can be established.
 
@@ -6264,7 +6942,8 @@ Its optimal value is a convex function of the demand vector.
 
 Consequently, Jensen's inequality gives
 
-$$
+
+```math
 Q
 \left(
 \boldsymbol{y},
@@ -6275,15 +6954,18 @@ Q
 \left[
 Q(\boldsymbol{y},\boldsymbol{D})
 \right].
-$$
+```
+
 
 Adding the deterministic opening cost to both sides yields
 
-$$
+
+```math
 F_{\mathrm{MD}}(\boldsymbol{y})
 \leq
 F(\boldsymbol{y}).
-$$
+```
+
 
 Thus, evaluating a fixed facility configuration only at mean demand cannot exceed its true expected cost under the assumptions of the present model.
 
@@ -6595,7 +7277,8 @@ Second, the relative excess cost measures economic performance relative to the r
 
 For a selected configuration $\boldsymbol{y}$, the estimated relative excess cost is
 
-$$
+
+```math
 \widehat{e}_c(\boldsymbol{y})
 =
 100
@@ -6606,11 +7289,13 @@ $$
 }{
 \widetilde{F}_c(\boldsymbol{y}_c^{\mathrm{ref}})
 }.
-$$
+```
+
 
 By contrast, the true relative optimality gap would be
 
-$$
+
+```math
 e^{*}(\boldsymbol{y})
 =
 100
@@ -6619,16 +7304,19 @@ F(\boldsymbol{y})-v^{*}
 }{
 v^{*}
 },
-$$
+```
+
 
 where
 
-$$
+
+```math
 v^{*}
 =
 \min_{\boldsymbol{y}\in\mathcal{Y}}
 F(\boldsymbol{y}).
-$$
+```
+
 
 Since $v^{*}$ is not known, the true relative optimality gap cannot be calculated directly.
 
@@ -6652,7 +7340,8 @@ Nevertheless, the final evaluation objective remains a Monte Carlo approximation
 
 For a fixed configuration $\boldsymbol{y}$,
 
-$$
+
+```math
 \widetilde{F}_c(\boldsymbol{y})
 =
 \sum_{i\in I}f_i y_i
@@ -6663,12 +7352,15 @@ Q\left(
 \boldsymbol{y},
 \widetilde{\boldsymbol{d}}_c^{(s)}
 \right).
-$$
+```
+
 where
 
-$$
+
+```math
 M=10000.
-$$
+```
+
 
 Although the evaluation sample is considerably larger than the training samples, its finite size introduces residual sampling uncertainty.
 
@@ -6702,11 +7394,13 @@ Nevertheless, estimates obtained from 50 repetitions remain subject to sampling 
 
 For example, the reference-selection proportion is estimated as
 
-$$
+
+```math
 \widehat{p}_N
 =
 \frac{K_N}{50},
-$$
+```
+
 
 where $K_N$ is the number of repetitions selecting the reference configuration.
 
@@ -6793,15 +7487,19 @@ The deterministic equivalent of the two-stage stochastic facility location probl
 
 For $m$ candidate facilities, $n$ demand zones and $N$ scenarios, the formulation contains
 
-$$
+
+```math
 m+(mn+n)N
-$$
+```
+
 
 decision variables and
 
-$$
+
+```math
 (m+n)N
-$$
+```
+
 
 structural constraints, excluding variable bounds and integrality restrictions.
 
@@ -6817,17 +7515,21 @@ The reference-construction procedure presents an additional scalability limitati
 
 With 12 candidate facilities, the number of possible facility-opening configurations is
 
-$$
+
+```math
 2^{12}=4096.
-$$
+```
+
 
 This makes enumeration-based screening computationally feasible for the present investigation.
 
 For a general problem containing $m$ candidate facilities, however, the number of possible configurations is
 
-$$
+
+```math
 2^m.
-$$
+```
+
 
 For example:
 
@@ -7566,50 +8268,60 @@ The implementation accounts for both deterministic facility-opening costs and sc
 
 For a reference configuration $\boldsymbol{y}^{\mathrm{ref}}$ and an alternative configuration $\boldsymbol{y}^{\mathrm{alt}}$, the total scenario cost difference is
 
-$$
+
+```math
 d_s
 =
 C_s(\boldsymbol{y}^{\mathrm{alt}})
 -
 C_s(\boldsymbol{y}^{\mathrm{ref}}),
-$$
+```
+
 
 where
 
-$$
+
+```math
 C_s(\boldsymbol{y})
 =
 \sum_{i\in I}f_i y_i
 +
 Q(\boldsymbol{y},\boldsymbol{D}^{(s)}).
-$$
+```
+
 
 The estimated expected cost difference is
 
-$$
+
+```math
 \overline{d}
 =
 \frac{1}{M}
 \sum_{s=1}^{M}d_s.
-$$
+```
+
 
 The paired standard error is
 
-$$
+
+```math
 \operatorname{SE}(\overline{d})
 =
 \frac{s_d}{\sqrt{M}},
-$$
+```
+
 
 where $s_d$ is the sample standard deviation of the scenario-wise cost differences.
 
 The normal-approximation 95% confidence interval is
 
-$$
+
+```math
 \overline{d}
 \pm
 1.96\operatorname{SE}(\overline{d}).
-$$
+```
+
 
 Using common evaluation scenarios allows the uncertainty of the cost difference to be estimated directly from the paired observations.
 
@@ -7961,13 +8673,15 @@ Repeated scenario-based optimization problems provide information about the freq
 
 For facility $i$, an empirical selection frequency can be expressed as
 
-$$
+
+```math
 \widehat{q}_i
 =
 \frac{1}{R}
 \sum_{r=1}^{R}
 \widehat{y}_{i,r},
-$$
+```
+
 
 where $R$ denotes the number of independently generated training repetitions and $\widehat{y}_{i,r}$ is the facility-opening decision obtained in repetition $r$.
 
@@ -7987,14 +8701,16 @@ Regularization provides another possible approach to reducing sensitivity to cha
 
 A general regularized formulation may be expressed as
 
-$$
+
+```math
 \min_{\boldsymbol{y}\in\mathcal{Y}}
 \left\{
 \widehat{F}_N(\boldsymbol{y})
 +
 \lambda R(\boldsymbol{y})
 \right\},
-$$
+```
+
 
 where $R(\boldsymbol{y})$ is a regularization function and $\lambda\geq 0$ controls the strength of the regularization.
 
@@ -8018,7 +8734,8 @@ An extension involving Conditional Value-at-Risk (CVaR) will allow the optimizat
 
 One possible formulation is
 
-$$
+
+```math
 \min_{\boldsymbol{y}\in\mathcal{Y}}
 \left\{
 \sum_{i\in I}f_i y_i
@@ -8035,7 +8752,8 @@ Q(\boldsymbol{y},\boldsymbol{D})
 Q(\boldsymbol{y},\boldsymbol{D})
 \right]
 \right\},
-$$
+```
+
 
 where:
 

@@ -21,9 +21,11 @@ We choose the same sites before demand is known, so $y_i$ has no scenario index.
 
 ## Objective
 
-$$
+
+```math
 \min_{y,x,u}\quad \sum_{i\in I}f_i y_i + \frac{1}{N}\sum_{s\in S}\left(\sum_{i\in I}\sum_{j\in J}c_{ij}x_{ijs}+\pi\sum_{j\in J}u_{js}\right).
-$$
+```
+
 
 We minimize the cost of opening facilities plus the average cost of deliveries and unmet demand across the sampled scenarios.
 
@@ -31,45 +33,59 @@ We minimize the cost of opening facilities plus the average cost of deliveries a
 
 **(1) Demand balance**
 
-$$
+
+```math
 \sum_{i\in I}x_{ijs}+u_{js}=d_{js}\qquad\forall j\in J,\ s\in S.
-$$
+```
+
 
 In each scenario, every zone's demand must either be supplied by open sites or counted as unmet demand.
 
 **(2) Facility capacity**
 
-$$
+
+```math
 \sum_{j\in J}x_{ijs}\leq K_i y_i\qquad\forall i\in I,\ s\in S.
-$$
+```
+
 
 Each site can supply no more than its capacity, and a closed site cannot supply anything.
 
 **(3) Variable domains**
 
-$$
+
+```math
 y_i\in\{0,1\},\qquad x_{ijs}\geq0,\qquad u_{js}\geq0.
-$$
+```
+
 
 Opening a site is a yes-or-no decision, while delivered and unmet quantities cannot be negative.
 ## Full Model
-$$
+
+```math
 \min_{y,x,u}\quad \sum_{i\in I}f_i y_i + \frac{1}{N}\sum_{s\in S}\left(\sum_{i\in I}\sum_{j\in J}c_{ij}x_{ijs}+\pi\sum_{j\in J}u_{js}\right).
-$$
+```
+
 
 Subject to :
 
-$$
+
+```math
 \sum_{i\in I}x_{ijs}+u_{js}=d_{js}\qquad\forall j\in J,\ s\in S.
-$$
+```
 
-$$
+
+
+```math
 \sum_{j\in J}x_{ijs}\leq K_i y_i\qquad\forall i\in I,\ s\in S.
-$$
+```
 
-$$
+
+
+```math
 y_i\in\{0,1\},\qquad x_{ijs}\geq0,\qquad u_{js}\geq0.
-$$
+```
+
 
 ## Complete recourse
 
@@ -130,15 +146,27 @@ Every scenario has probability $1/3$.
 
 For a chosen set of open sites $A$, the opening cost is
 
-$$F(A)=\sum_{i\in A}f_i.$$
+
+```math
+F(A)=\sum_{i\in A}f_i.
+```
+
 
 For scenario $s$, we minimize the **second-stage operating cost**
 
-$$Q(A,s)=\min_{x,u}\left\{\sum_{i\in A}\sum_{j=1}^{4}c_{ij}x_{ijs}+12\sum_{j=1}^{4}u_{js}\right\}$$
+
+```math
+Q(A,s)=\min_{x,u}\left\{\sum_{i\in A}\sum_{j=1}^{4}c_{ij}x_{ijs}+12\sum_{j=1}^{4}u_{js}\right\}
+```
+
 
 subject to demand balance and the capacities of open sites. The total SAA objective for plan $A$ is
 
-$$\boxed{V(A)=F(A)+\frac{Q(A,1)+Q(A,2)+Q(A,3)}{3}.}$$
+
+```math
+\boxed{V(A)=F(A)+\frac{Q(A,1)+Q(A,2)+Q(A,3)}{3}.}
+```
+
 
 We pay the opening cost **once**, not once per scenario.
 
@@ -159,11 +187,19 @@ The values were computed by solving each second-stage problem as a linear progra
 
 For the winning plan, the average operating cost is
 
-$$\frac{100+180+295}{3}=\frac{575}{3}=191.666\ldots.$$
+
+```math
+\frac{100+180+295}{3}=\frac{575}{3}=191.666\ldots.
+```
+
 
 Adding the fixed opening cost $100+120=220$ gives
 
-$$V(\{1,2\})=220+\frac{575}{3}=\boxed{411.67}.$$
+
+```math
+V(\{1,2\})=220+\frac{575}{3}=\boxed{411.67}.
+```
+
 
 Since $411.67$ is lower than the total for every other plan, **open sites 1 and 2**.
 
@@ -180,7 +216,11 @@ Demand is $(10,15,10,5)$, totaling $40$. The two open sites have capacities $50$
 
 Site 1 supplies $10\le50$ units, and site 2 supplies $15+10+5=30\le60$ units. Unmet demand is zero. Each zone is served from its cheapest **open** site, so no cheaper feasible allocation exists.
 
-$$Q(\{1,2\},1)=20+30+30+20+12(0)=\boxed{100}.$$
+
+```math
+Q(\{1,2\},1)=20+30+30+20+12(0)=\boxed{100}.
+```
+
 
 #### 2) Sites {1,2}, high-demand scenario $s_3$
 
@@ -211,7 +251,11 @@ Moving 15 units of zone 2 to site 1 costs only $15\times1=15$ extra, the smalles
 - Site 2: zone 2 receives 10 units; zone 3 receives 30 units; zone 4 receives 20 units. Load $10+30+20=60\le60$. Cost $10\times2+30\times3+20\times4=20+90+80=190$.
 - All zones receive exactly their requested demand; unmet demand is zero.
 
-$$Q(\{1,2\},3)=105+190=\boxed{295}.$$
+
+```math
+Q(\{1,2\},3)=105+190=\boxed{295}.
+```
+
 
 **Why is this optimal?** The hypothetical cheapest-site allocation costs 280 before capacity restrictions. Any feasible all-served allocation must move at least 15 units away from site 2; every such move costs at least 1 extra per unit, so the cost is at least $280+15=295$. Our allocation attains this bound. Leaving demand unmet cannot improve it, since every available delivery costs less than the penalty of 12 per unit, and all demand can be served with these capacities.
 
@@ -228,13 +272,21 @@ Since the penalty is 12 per unit, serving one unit saves $12-c_{1j}$. The saving
 
 Site 1 supplies exactly $30+20=50$ units, its capacity.
 
-$$Q(\{1\},3)=60+60+660=\boxed{780}.$$
+
+```math
+Q(\{1\},3)=60+60+660=\boxed{780}.
+```
+
 
 #### 4) No sites, medium-demand scenario $s_2$
 
 No facilities are open, so total available capacity is zero and no demand can be served. Scenario 2 demand is $20+20+20+10=70$ units, all unmet.
 
-$$Q(\varnothing,2)=70\times12=\boxed{840}.$$
+
+```math
+Q(\varnothing,2)=70\times12=\boxed{840}.
+```
+
 
 #### 5) Sites {2,3}, low-demand scenario $s_1$
 
@@ -249,13 +301,21 @@ Demand is $(10,15,10,5)$ and the open capacities are $60$ at site 2 and $40$ at 
 
 Site 2 serves $10+15=25\le60$ units, and site 3 serves $10+5=15\le40$ units. No demand is unmet. Because every zone uses its cheapest open site and capacities are respected, this allocation is optimal.
 
-$$Q(\{2,3\},1)=60+30+20+5=\boxed{115}.$$
+
+```math
+Q(\{2,3\},1)=60+30+20+5=\boxed{115}.
+```
+
 
 ### Why the average-demand plan can be worse
 
 The mean demand across the three scenarios is
 
-$$\bar d=\left(\frac{10+20+30}{3},\frac{15+20+25}{3},\frac{10+20+30}{3},\frac{5+10+20}{3}\right)=\left(20,20,20,\frac{35}{3}\right).$$
+
+```math
+\bar d=\left(\frac{10+20+30}{3},\frac{15+20+25}{3},\frac{10+20+30}{3},\frac{5+10+20}{3}\right)=\left(20,20,20,\frac{35}{3}\right).
+```
+
 
 If we optimize against **only this one mean-demand vector**, we evaluate each plan as its opening cost plus the second-stage cost for $\bar d$:
 

@@ -36,7 +36,8 @@ In the first stage, binary decision variables determine which candidate faciliti
 
 The objective is to minimize the sum of facility-opening costs and expected operating costs:
 
-$$
+
+```math
 \min_{\boldsymbol{y}\in\{0,1\}^{|I|}}
 \left\{
 \sum_{i\in I}f_i y_i
@@ -44,13 +45,15 @@ $$
 \mathbb{E}_{\boldsymbol{D}}
 \left[Q(\boldsymbol{y},\boldsymbol{D})\right]
 \right\}.
-$$
+```
+
 
 Here, $f_i$ is the opening cost of facility $i$, $y_i$ indicates whether the facility is opened, and $Q(\boldsymbol{y},\boldsymbol{D})$ denotes the optimal second-stage transportation and unmet-demand cost.
 
 Using sample average approximation (SAA), the expected recourse cost is replaced by its empirical average over $N$ sampled demand scenarios:
 
-$$
+
+```math
 \min_{\boldsymbol{y}\in\{0,1\}^{|I|}}
 \left\{
 \sum_{i\in I}f_i y_i
@@ -59,7 +62,8 @@ $$
 \sum_{s=1}^{N}
 Q(\boldsymbol{y},\boldsymbol{d}^{(s)})
 \right\}.
-$$
+```
+
 
 The resulting deterministic equivalent is implemented using sparse constraint matrices and solved with the HiGHS mixed-integer programming solver through SciPy.
 
@@ -85,12 +89,14 @@ Mean demand is higher near the city centre, while facility-opening costs depend 
 
 Demand uncertainty is represented by a spatially correlated multivariate lognormal distribution. The correlation between log-demand at two zones decreases exponentially with their geographical separation:
 
-$$
+
+```math
 \operatorname{Corr}(\log D_j,\log D_k)
 =
 \exp\left(-\frac{h_{jk}}{\lambda}\right),
 \qquad \lambda=3\text{ km},
-$$
+```
+
 
 where $h_{jk}$ denotes the distance between demand zones $j$ and $k$.
 
