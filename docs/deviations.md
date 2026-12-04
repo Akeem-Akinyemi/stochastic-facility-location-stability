@@ -250,3 +250,15 @@ A sentence in the paired-comparison entry, altered incorrectly in the commit tag
 Three occurrences of "preregistered" were replaced with "pre-specified" to accurately reflect the status of the experimental protocol. The protocol was specified before the relevant experiments and preserved through Git version control, but was not formally preregistered.
 
 These corrections are editorial only. No computational code, experimental result, research hypothesis, protocol or statistical analysis was modified. The published tag `baseline-v1` remains unchanged.
+
+## 4 December 2026 — Dependency specification correction
+
+**Observation:** The original `requirements.txt` did not explicitly list `highspy`, although the package was installed in the computational environment used for recourse evaluation.
+
+**Correction:** Added `highspy==1.15.1` to the dependency specification and converted the file from UTF-16 to UTF-8. A comparison of the dependency entries before and after the correction confirmed that no existing dependencies were removed and that `highspy==1.15.1` was added exactly once.
+
+**Version control:** The correction was committed in `371de4c1`, after the preserved `baseline-v1` tag.
+
+**Scientific impact:** This correction documents an existing computational dependency. It does not introduce a new solver version or change the mathematical formulation, experimental implementation, random seeds, saved results, or statistical analysis.
+
+**Limitation:** A complete reproduction from a newly created environment using the corrected dependency specification has not yet been performed.

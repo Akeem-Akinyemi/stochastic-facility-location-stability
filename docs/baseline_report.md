@@ -114,7 +114,7 @@ These results emphasize the importance of independent out-of-sample evaluation w
 
 #### Favorable typical performance can coexist with unfavorable outcomes
 
-The median relative excess cost remains below the pre-specified threshold of 2% at every investigated experimental setting.
+The observed median relative excess cost remained below the pre-specified threshold of 2% at every experimental setting. However, for city 2026 at $N=10$, the bootstrap confidence interval for the median extended above 2% (see Section 10.3). The observed medians therefore support the descriptive hypothesis, although the available evidence does not establish that the underlying median lies below 2% at every setting.
 
 Nevertheless, small scenario samples occasionally produce configurations with substantially higher estimated expected costs.
 
@@ -5171,7 +5171,7 @@ The conclusions remain conditional on the three synthetic city instances, the sp
 
 The paired comparisons are exploratory, and their intervals do not account for the post hoc choice of reported comparisons. They do not establish global optimality or formal economic equivalence.
 
-We examined the statistical evidence concerning changes in reference-selection probability separately in the next Section.
+The statistical evidence for changes in reference-selection probability is examined separately in the next Section.
 ---
 
 ## 9. Exploratory analysis of reference-selection probabilities
@@ -6494,7 +6494,7 @@ The largest and smallest scaled values differ by approximately:
 
 - 22.7% in city 2024.
 - 9.7% in city 2025.
-- 16.2% in city 2026.
+- Approximately 16% in city 2026..
 
 These differences are calculated relative to the smallest scaled value within each city.
 
