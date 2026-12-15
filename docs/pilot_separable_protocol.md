@@ -21,7 +21,7 @@ subsequent investigation of the capacitated model.
 
 - Script: `src/pilot_separable.py`
 - Tests: `tests/test_pilot_separable.py`
-- Code commit: `<insert commit hash>`
+- Code commit: `c840c52f`
 - Pilot tests: 32 passed
 - Full test suite: 195 passed
 
