@@ -1,0 +1,5 @@
+group,predictor,cells,accept,share_point_within,share_interval_within
+,pairwise,1400,0.03,1.0,0.9285714285714286
+,oracle,1400,0.03,1.0,0.9285714285714286
+,estimated,1400,0.03,0.9142857142857143,0.825
+,bootstrap,1400,0.03,0.9321428571428572,0.8357142857142857
